@@ -29,7 +29,7 @@ export function Navbar() {
                     alt="RYX"
                     fill
                     sizes="36px"
-                    className="object-cover scale-[1.18]"
+                    className="object-contain"
                     priority
                   />
                 </div>

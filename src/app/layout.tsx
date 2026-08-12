@@ -28,7 +28,7 @@ const geist = Geist({
 const greatVibes = localFont({
   src: [
     {
-      path: "../fonts/GreatVibes-Regular.ttf",
+      path: "../fonts/GreatVibes-Regular.woff2",
       weight: "400",
       style: "normal",
     },
@@ -105,11 +105,11 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/RYX_Logo.png", type: "image/png", sizes: "1024x1024" },
+      { url: "/favicon.ico?v=2", sizes: "any" },
+      { url: "/RYX_Logo.png?v=2", type: "image/png", sizes: "1024x1024" },
     ],
-    shortcut: "/RYX_Logo.png",
-    apple: [{ url: "/RYX_Logo.png", sizes: "1024x1024", type: "image/png" }],
+    shortcut: "/RYX_Logo.png?v=2",
+    apple: [{ url: "/RYX_Logo.png?v=2", sizes: "1024x1024", type: "image/png" }],
   },
   robots: {
     index: true,
