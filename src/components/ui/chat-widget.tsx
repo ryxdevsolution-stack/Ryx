@@ -238,7 +238,7 @@ export function ChatWidget() {
             <div className="flex items-center justify-between px-5 py-4 bg-gray-950 safe-top shrink-0">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl overflow-hidden shadow-lg shadow-violet-500/30">
-                  <Image src="/RYX_Logo.png" alt="RYX" width={36} height={36} className="w-full h-full object-contain" />
+                  <Image src="/RYX_Logo.png?v=2" alt="RYX" width={36} height={36} className="w-full h-full object-contain" />
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-white tracking-wide">RAVEN</h3>

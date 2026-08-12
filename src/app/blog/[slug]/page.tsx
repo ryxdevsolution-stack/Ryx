@@ -83,7 +83,7 @@ export default async function BlogPostPage({ params }: PageProps) {
       name: "RYX Tech",
       logo: {
         "@type": "ImageObject",
-        url: "https://ryxtech.in/RYX_Logo.png",
+        url: "https://ryxtech.in/RYX_Logo.png?v=2",
       },
     },
     isPartOf: {

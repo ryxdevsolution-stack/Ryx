@@ -277,17 +277,7 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="https://wa.me/916374853277"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm text-white/70 hover:text-ig-green transition-colors"
-                >
-                  WhatsApp us
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://wa.me/918667258008"
+                  href="https://wa.me/919003523067"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-sm text-white/70 hover:text-ig-green transition-colors"
@@ -327,11 +317,11 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="border-t border-ig-white-10 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-ig-text-light-muted">
-            Designed & built by RYX, powered by Next.js
+            Designed & built by RYX Tech, powered by Next.js
           </p>
           <div className="flex items-center gap-4 text-xs text-ig-text-light-muted">
             <span>
-              &copy; 2026 RYX. All rights reserved
+              &copy; 2026 RYX Tech. All rights reserved
             </span>
             <Link
               href="/terms"

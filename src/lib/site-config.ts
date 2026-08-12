@@ -4,7 +4,7 @@ export const SITE_CONFIG = {
     shortName: "RYX",
     siteUrl: "https://ryxtech.in",
     email: "ryxtechie@gmail.com",
-    whatsapp: "https://wa.me/918667258008",
+    whatsapp: "https://wa.me/919003523067",
     city: "Coimbatore",
     state: "Tamil Nadu",
     country: "India",

@@ -149,7 +149,7 @@ export default function RootLayout({
       "url": "https://ryxtech.in",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://ryxtech.in/RYX_Logo.png",
+        "url": "https://ryxtech.in/RYX_Logo.png?v=2",
         "width": 1024,
         "height": 1024,
       },
@@ -180,7 +180,7 @@ export default function RootLayout({
         {
           "@type": "ContactPoint",
           "contactType": "Sales",
-          "url": "https://wa.me/918667258008",
+          "url": "https://wa.me/919003523067",
           "contactOption": "TollFree",
         },
       ],
@@ -217,7 +217,7 @@ export default function RootLayout({
       "url": "https://ryxtech.in",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://ryxtech.in/RYX_Logo.png",
+        "url": "https://ryxtech.in/RYX_Logo.png?v=2",
         "width": 1024,
         "height": 1024,
       },

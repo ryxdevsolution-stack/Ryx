@@ -224,7 +224,7 @@ export default function AiDevelopmentPage() {
                 Start a Project
               </Link>
               <a
-                href="https://wa.me/918667258008"
+                href="https://wa.me/919003523067"
                 className="border border-white/20 text-white font-semibold px-6 py-3 rounded-full text-sm hover:bg-white/10 transition-colors"
               >
                 WhatsApp Us
@@ -375,7 +375,7 @@ export default function AiDevelopmentPage() {
             <p className="text-white/40 text-sm mt-8">
               Need a precise estimate?{" "}
               <a
-                href="https://wa.me/918667258008"
+                href="https://wa.me/919003523067"
                 className="text-white/70 underline underline-offset-2"
               >
                 WhatsApp us your requirements
@@ -454,7 +454,7 @@ export default function AiDevelopmentPage() {
                 Get a Free Quote
               </Link>
               <a
-                href="https://wa.me/918667258008"
+                href="https://wa.me/919003523067"
                 className="inline-flex items-center gap-2 border border-white/20 text-white font-semibold px-8 py-4 rounded-full text-sm hover:bg-white/10 transition-colors"
               >
                 WhatsApp Us

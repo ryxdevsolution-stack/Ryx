@@ -229,7 +229,7 @@ export default function GstBillingSoftwarePage() {
             </p>
             <div className="flex flex-wrap gap-4">
               <a
-                href="https://wa.me/918667258008"
+                href="https://wa.me/919003523067"
                 className="bg-white text-black font-semibold px-6 py-3 rounded-full text-sm hover:bg-neutral-100 transition-colors"
               >
                 Request a Demo
@@ -439,7 +439,7 @@ export default function GstBillingSoftwarePage() {
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <a
-                href="https://wa.me/918667258008"
+                href="https://wa.me/919003523067"
                 className="inline-flex items-center gap-2 bg-white text-black font-semibold px-8 py-4 rounded-full text-sm hover:bg-neutral-100 transition-colors"
               >
                 Request a Demo on WhatsApp

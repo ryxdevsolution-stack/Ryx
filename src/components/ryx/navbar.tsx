@@ -25,7 +25,7 @@ export function Navbar() {
               <Link href="/" prefetch={true} className="flex-shrink-0 flex items-center gap-2">
                 <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-lg overflow-hidden flex-shrink-0">
                   <Image
-                    src="/RYX_Logo.png"
+                    src="/RYX_Logo.png?v=2"
                     alt="RYX"
                     fill
                     sizes="36px"
@@ -34,7 +34,7 @@ export function Navbar() {
                   />
                 </div>
                 <span className="text-white font-semibold text-base sm:text-lg tracking-tight select-none">
-                  RYX
+                  RYX Tech
                 </span>
               </Link>
 

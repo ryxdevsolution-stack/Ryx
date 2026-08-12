@@ -49,7 +49,7 @@ export function NavbarMinimal() {
             {/* Logo */}
             <Link href="/" className="shrink-0">
               <span className="text-xl font-bold bg-gradient-to-r from-violet-600 to-pink-600 bg-clip-text text-transparent">
-                RYX
+                RYX Tech
               </span>
             </Link>
 
