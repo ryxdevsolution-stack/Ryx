@@ -83,7 +83,7 @@ export function FaqSection() {
                 </span>
                 <Plus
                   size={18}
-                  className="shrink-0 mt-0.5 text-neutral-400 transition-transform duration-300 group-data-[state=open]:rotate-45"
+                  className="shrink-0 mt-0.5 text-neutral-500 transition-transform duration-300 group-data-[state=open]:rotate-45"
                 />
               </Accordion.Trigger>
               <Accordion.Content className="overflow-hidden data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up">

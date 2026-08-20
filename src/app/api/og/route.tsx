@@ -23,7 +23,7 @@ export async function GET(req: NextRequest) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "flex-end",
-          background: "linear-gradient(135deg, #0a0a0a 0%, #111827 50%, #0a0a0a 100%)",
+          background: "linear-gradient(135deg, #05080C 0%, #0d1117 50%, #05080C 100%)",
           padding: "60px",
           fontFamily: "Geist",
           position: "relative",
@@ -37,7 +37,7 @@ export async function GET(req: NextRequest) {
             left: 0,
             right: 0,
             height: "4px",
-            background: "linear-gradient(90deg, #0066FF, #00D9FF)",
+            background: "linear-gradient(90deg, #16DD47, #22d3ee)",
           }}
         />
 
@@ -56,7 +56,7 @@ export async function GET(req: NextRequest) {
             style={{
               width: "36px",
               height: "36px",
-              background: "linear-gradient(135deg, #0066FF, #00D9FF)",
+              background: "linear-gradient(135deg, #16DD47, #22d3ee)",
               borderRadius: "8px",
               display: "flex",
               alignItems: "center",

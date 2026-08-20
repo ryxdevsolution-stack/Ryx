@@ -5,9 +5,9 @@ import { Footer } from "@/components/ryx/sections/footer";
 import { BreadcrumbSchema } from "@/components/seo/breadcrumb-schema";
 
 export const metadata: Metadata = {
-  title: "AI Development & AI-Powered Software in India | RYX Tech Coimbatore",
+  title: "AI Development & AI-Powered Software in India",
   description:
-    "RYX Tech builds AI-powered software, chatbots, and intelligent web applications for Indian businesses. Custom AI integration starting from ₹80,000. Coimbatore-based, serving all of India.",
+    "AI chatbots, document extraction and intelligent dashboards built into your software. Custom AI integration from Rs.80,000.",
   keywords: [
     "AI development India",
     "AI software development",
@@ -49,7 +49,7 @@ const SERVICE_SCHEMA = {
     },
     contactPoint: {
       "@type": "ContactPoint",
-      telephone: "+91-8667258008",
+      telephone: "+91-9003523067",
       email: "ryxtechie@gmail.com",
       contactType: "customer service",
     },
@@ -106,7 +106,7 @@ const FAQ_SCHEMA = {
       name: "Do you build chatbots for Indian businesses?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. RYX Tech builds AI-powered chatbots for Indian businesses with multilingual support (English, Tamil, Hindi). Our chatbots integrate with your existing website, WhatsApp Business, or web application and handle customer service queries, lead generation, FAQ responses, and escalation to human agents. Contact us on WhatsApp at +91-8667258008 for a demo.",
+        text: "Yes. RYX Tech builds AI-powered chatbots for Indian businesses with multilingual support (English, Tamil, Hindi). Our chatbots integrate with your existing website, WhatsApp Business, or web application and handle customer service queries, lead generation, FAQ responses, and escalation to human agents. Contact us on WhatsApp at +91-9003523067 for a demo.",
       },
     },
   ],
@@ -313,7 +313,7 @@ export default function AiDevelopmentPage() {
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
               {AI_TECH.map(({ category, items }) => (
                 <div key={category}>
-                  <p className="text-xs font-semibold uppercase tracking-widest text-neutral-400 mb-3">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-neutral-500 mb-3">
                     {category}
                   </p>
                   <ul className="space-y-2">
@@ -417,7 +417,7 @@ export default function AiDevelopmentPage() {
               {[
                 { href: "/services", label: "All Services" },
                 { href: "/services/web-application-development", label: "Web App Development" },
-                { href: "/services/custom-software-development", label: "Custom Software" },
+                { href: "/services/custom-software-development", label: "Custom Software Development" },
                 { href: "/services/web-design-coimbatore", label: "Web Design" },
                 { href: "/portfolio", label: "Portfolio" },
                 { href: "/pricing", label: "Pricing" },

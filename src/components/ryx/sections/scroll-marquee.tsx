@@ -6,8 +6,9 @@ import { motion, useAnimationFrame, useMotionValue, useInView } from "framer-mot
 const CLIENTS = [
   "Valoryx",
   "BigTeam",
-  "Chendur & Co",
-  "Boutique",
+  "Acadrix",
+  "Garment OS",
+  "SRT Digital",
   "Next.js",
   "React",
   "Python",

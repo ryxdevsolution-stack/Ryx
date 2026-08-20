@@ -5,7 +5,7 @@ import { Footer } from "@/components/ryx/sections/footer";
 import { BreadcrumbSchema } from "@/components/seo/breadcrumb-schema";
 
 export const metadata: Metadata = {
-  title: "Website Development Coimbatore — Professional Websites | RYX Tech",
+  title: "Website Development Coimbatore — Professional Websites",
   description:
     "Professional website development in Coimbatore. Fast, SEO-optimized, mobile-first websites that rank on Google. Better than WordPress. From Rs.40,000. RYX Tech.",
   keywords: [
@@ -51,7 +51,7 @@ const SERVICE_SCHEMA = {
     },
     contactPoint: {
       "@type": "ContactPoint",
-      telephone: "+91-8667258008",
+      telephone: "+91-9003523067",
       email: "ryxtechie@gmail.com",
       contactType: "customer service",
     },
@@ -444,7 +444,7 @@ export default function WebsiteDevelopmentCoimbatorePage() {
                 { href: "/services", label: "All Services" },
                 { href: "/services/web-design-coimbatore", label: "Web Design" },
                 { href: "/services/web-application-development", label: "Web App Development" },
-                { href: "/services/custom-software-development", label: "Custom Software" },
+                { href: "/services/custom-software-development", label: "Custom Software Development" },
                 { href: "/portfolio", label: "Portfolio" },
                 { href: "/pricing", label: "Pricing" },
                 { href: "/contact", label: "Contact Us" },

@@ -1,71 +1,32 @@
-export interface GitHubRepo {
-  id: number;
+/**
+ * GitHub enrichment for the curated project list.
+ *
+ * GitHub is no longer the source of truth for the portfolio — see ./projects.
+ * This module only decorates curated entries with live repo stats. Every failure
+ * mode (rate limit, network error, missing repo) degrades to "no stats" rather
+ * than an empty portfolio.
+ */
+
+import { GITHUB_ORG, PROJECTS, type Project } from "./projects";
+
+interface GitHubRepo {
   name: string;
-  description: string | null;
   html_url: string;
-  homepage: string | null;
-  topics: string[];
   stargazers_count: number;
   forks_count: number;
-  language: string | null;
-  fork: boolean;
-  archived: boolean;
-  updated_at: string;
-  created_at: string;
+  pushed_at: string;
 }
 
-export interface ProjectCard {
-  id: number;
-  name: string;
-  category: string;
-  description: string;
-  githubUrl: string;
-  liveUrl: string | null;
-  topics: string[];
+/** A curated project plus whatever GitHub could tell us about it. */
+export interface ProjectCard extends Project {
+  githubUrl: string | null;
   stars: number;
   forks: number;
+  /** Last push to the repo, ISO string. Empty when there is no repo. */
   updatedAt: string;
-  cardStyle: 'code' | 'dashboard';
 }
 
-const EXCLUDED_REPOS = ["ryx", "lp", "sowmiya-portfolio"];
-
-/**
- * Curated metadata for each repo — overrides raw GitHub description and language tag.
- * Key is the lowercase repo name exactly as it appears on GitHub.
- */
-const PROJECTS_META: Record<string, { category: string; description: string; liveUrl?: string; cardStyle?: 'code' | 'dashboard' }> = {
-  "valoryx": {
-    category: "Billing SaaS",
-    description:
-      "Valoryx is an offline-first billing and inventory platform built for Indian retailers. It supports GST invoicing, multi-branch stock management, thermal receipt printing, and Razorpay payment integration — packaged as an Electron desktop app with automatic cloud sync.",
-    liveUrl: "https://mj-billing.vercel.app",
-    cardStyle: 'dashboard',
-  },
-  "bigteam": {
-    category: "Community Platform",
-    description:
-      "BigTeam is a full-stack team engagement platform with commission tracking, content feeds, Zoom meeting scheduling, ad management, and a real-time admin dashboard. Built with React, Flask, PostgreSQL, and Supabase.",
-    liveUrl: "https://bigtreat.in",
-    cardStyle: 'dashboard',
-  },
-  "chendur": {
-    category: "Tax Consultancy Website",
-    description:
-      "A lead generation website for Chendur & Co, a tax consulting firm. Features WhatsApp-integrated contact forms, animated UI sections, local business SEO, and multi-contact quick actions for desktop and mobile.",
-    cardStyle: 'code',
-  },
-  "boutique": {
-    category: "Fashion Landing Page",
-    description:
-      "A luxury fashion showcase website with a curated product catalog, upcoming event listings, customer testimonials, and brand storytelling. Designed mobile-first with a premium aesthetic and smooth scroll animations.",
-    cardStyle: 'code',
-  },
-};
-
-function isExcluded(repoName: string): boolean {
-  return EXCLUDED_REPOS.includes(repoName.toLowerCase());
-}
+const REVALIDATE_SECONDS = 3600;
 
 function buildHeaders(): HeadersInit {
   const headers: Record<string, string> = {
@@ -73,45 +34,46 @@ function buildHeaders(): HeadersInit {
     "X-GitHub-Api-Version": "2022-11-28",
   };
   if (process.env.GITHUB_TOKEN) {
-    headers["Authorization"] = `Bearer ${process.env.GITHUB_TOKEN}`;
+    headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   }
   return headers;
 }
 
-export async function fetchOrgProjects(user: string): Promise<ProjectCard[]> {
-  const url = `https://api.github.com/users/${user}/repos?per_page=100&sort=updated&type=public`;
-
-  const res = await fetch(url, {
-    headers: buildHeaders(),
-    next: { revalidate: 3600 },
-  });
-
-  if (!res.ok) {
-    console.error(`GitHub API error: ${res.status} ${res.statusText}`);
-    return [];
+/** Fetch the org's repos once, keyed by lowercased name. Never throws. */
+async function fetchRepoIndex(): Promise<Map<string, GitHubRepo>> {
+  const index = new Map<string, GitHubRepo>();
+  try {
+    const res = await fetch(
+      `https://api.github.com/users/${GITHUB_ORG}/repos?per_page=100&type=public`,
+      { headers: buildHeaders(), next: { revalidate: REVALIDATE_SECONDS } }
+    );
+    if (!res.ok) {
+      console.error(`GitHub API error: ${res.status} ${res.statusText}`);
+      return index;
+    }
+    const repos: GitHubRepo[] = await res.json();
+    for (const repo of repos) index.set(repo.name.toLowerCase(), repo);
+  } catch (error) {
+    console.error("GitHub API unreachable:", error);
   }
+  return index;
+}
 
-  const repos: GitHubRepo[] = await res.json();
-  const filtered = repos.filter((r) => !r.fork && !r.archived && !isExcluded(r.name));
+/**
+ * Return every curated project, decorated with GitHub stats where a repo exists.
+ * Order always follows PROJECTS — never GitHub's `updated_at`.
+ */
+export async function getProjects(): Promise<ProjectCard[]> {
+  const index = await fetchRepoIndex();
 
-  return filtered.map((r) => {
-    const meta = PROJECTS_META[r.name.toLowerCase()];
-    const displayName = r.name
-      .replace(/-/g, " ")
-      .replace(/_/g, " ")
-      .replace(/\b\w/g, (c) => c.toUpperCase());
+  return PROJECTS.map((project) => {
+    const repo = project.repo ? index.get(project.repo.toLowerCase()) : undefined;
     return {
-      id: r.id,
-      name: displayName,
-      category: meta?.category ?? "Project",
-      description: meta?.description ?? r.description ?? "A project built by RYX Tech.",
-      githubUrl: r.html_url,
-      liveUrl: meta?.liveUrl ?? r.homepage ?? null,
-      topics: r.topics ?? [],
-      stars: r.stargazers_count,
-      forks: r.forks_count,
-      updatedAt: r.updated_at,
-      cardStyle: meta?.cardStyle ?? 'code',
+      ...project,
+      githubUrl: repo?.html_url ?? null,
+      stars: repo?.stargazers_count ?? 0,
+      forks: repo?.forks_count ?? 0,
+      updatedAt: repo?.pushed_at ?? "",
     };
   });
 }

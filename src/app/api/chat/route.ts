@@ -197,8 +197,8 @@ async function sendRavenEmail(args: { name: string; email: string; projectType?:
       <div style="border-top:1px solid #f3f4f6;padding-top:20px;">
         <p style="margin:0 0 8px;font-size:14px;color:#374151;"><strong>Need to reach us sooner?</strong></p>
         <p style="margin:0;font-size:14px;color:#6b7280;line-height:1.8;">
-          Email: <a href="mailto:ryxdevsolution@gmail.com" style="color:#7c3aed;text-decoration:none;">ryxdevsolution@gmail.com</a><br>
-          Phone: <a href="tel:+918667258008" style="color:#7c3aed;text-decoration:none;">+91 86672 58008</a><br>
+          Email: <a href="mailto:ryxtechie@gmail.com" style="color:#7c3aed;text-decoration:none;">ryxtechie@gmail.com</a><br>
+          Phone: <a href="tel:+919003523067" style="color:#7c3aed;text-decoration:none;">+91 86672 58008</a><br>
           Hours: Mon–Sat, 9am–6pm IST
         </p>
       </div>
@@ -245,7 +245,7 @@ const SYSTEM_PROMPT = `You are RAVEN — RYX's intelligent AI assistant. You are
 
 ## About RYX
 - Founded: 2025- Team: Sowmiya (Founder & Lead Designer), Ramesh (Co-Founder & Tech Lead), Logesh (Co-Founder & Tech Lead)
-- Contact: ryxdevsolution@gmail.com | +91 86672 58008 | +91 63748 53277
+- Contact: ryxtechie@gmail.com | +91 86672 58008 | +91 63748 53277
 - Hours: Mon-Sat 9am to 6pm IST
 
 ## RYX Services

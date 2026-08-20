@@ -7,48 +7,22 @@ import { PillButton } from "../pill-button";
 import { makeStaggerParent, FADE_UP_CHILD, SLIDE_UP_CHILD } from "../motion";
 import { CinematicHeading } from "../cinematic-heading";
 import { SectionReveal } from "../section-reveal";
-import { CodeCard } from "@/components/ryx/cards/code-card";
-import { DashboardCard } from "@/components/ryx/cards/dashboard-card";
+import { ProjectPreviewCard } from "@/components/ryx/cards/project-preview-card";
+import { PROJECTS } from "@/lib/projects";
 import type { ProjectCard } from "@/lib/github";
 
-const PROJECTS = [
-  {
-    title: "Valoryx",
-    category: "Billing SaaS",
-    description: "Offline-first billing & inventory system for Indian retailers. GST billing, multi-branch stock management, thermal printing, Electron desktop app with automatic cloud sync.",
-    tags: ["Next.js", "Flask", "SQLite", "PostgreSQL", "Electron", "Razorpay"],
-    href: "https://mj-billing.vercel.app/landing",
-    external: true,
-    cardStyle: 'dashboard' as const,
-  },
-  {
-    title: "BigTeam",
-    category: "Community Platform",
-    description: "Full-stack engagement platform with team management, commission tracking, content feeds, Zoom meeting scheduling, ad management, and admin dashboard with analytics.",
-    tags: ["React", "Flask", "PostgreSQL", "Supabase", "Redux", "Highcharts"],
-    href: "/portfolio",
-    external: false,
-    cardStyle: 'dashboard' as const,
-  },
-  {
-    title: "Chendur & Co",
-    category: "Tax Consultancy Website",
-    description: "Lead generation website for a tax consulting firm. WhatsApp-integrated contact forms, local business SEO, animated UI, and multi-contact quick actions.",
-    tags: ["HTML5", "Tailwind CSS", "JavaScript", "AOS"],
-    href: "/portfolio",
-    external: false,
-    cardStyle: 'code' as const,
-  },
-  {
-    title: "Boutique",
-    category: "Fashion Landing Page",
-    description: "Luxury fashion showcase with product catalog, event listings, customer testimonials, and brand storytelling. Responsive mobile-first design.",
-    tags: ["HTML5", "Tailwind CSS", "JavaScript"],
-    href: "/portfolio",
-    external: false,
-    cardStyle: 'code' as const,
-  },
-];
+/**
+ * Homepage teaser shows the first four curated projects. The list itself lives in
+ * @/lib/projects so the homepage and /portfolio can never disagree about a URL.
+ * GitHub stats are omitted here — this section is a teaser, not the full grid.
+ */
+const TEASER_PROJECTS: ProjectCard[] = PROJECTS.slice(0, 4).map((project) => ({
+  ...project,
+  githubUrl: null,
+  stars: 0,
+  forks: 0,
+  updatedAt: "",
+}));
 
 const headerParent = makeStaggerParent(0.1, 0);
 const cardParent = makeStaggerParent(0.15, 0.2);
@@ -93,30 +67,15 @@ export function PortfolioTeaserSection() {
             className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8"
             amount={0.1}
           >
-            {PROJECTS.map((p, i) => {
-              const asCard: ProjectCard = {
-                id: i,
-                name: p.title,
-                category: p.category,
-                description: p.description,
-                githubUrl: p.href,
-                liveUrl: p.external ? p.href : null,
-                topics: [...p.tags],
-                stars: 0,
-                forks: 0,
-                updatedAt: '',
-                cardStyle: p.cardStyle,
-              };
-              return (
-                <motion.div key={p.title} variants={SLIDE_UP_CHILD} className={i % 2 === 1 ? 'md:mt-16' : ''}>
-                  {p.cardStyle === 'dashboard' ? (
-                    <DashboardCard project={asCard} onClick={() => {}} />
-                  ) : (
-                    <CodeCard project={asCard} onClick={() => {}} />
-                  )}
-                </motion.div>
-              );
-            })}
+            {TEASER_PROJECTS.map((project, i) => (
+              <motion.div
+                key={project.slug}
+                variants={SLIDE_UP_CHILD}
+                className={i % 2 === 1 ? "md:mt-16" : ""}
+              >
+                <ProjectPreviewCard project={project} href="/portfolio" variant="dark" />
+              </motion.div>
+            ))}
           </SectionReveal>
 
         </div>

@@ -177,7 +177,7 @@ export default function ContactClient() {
                   transition={{ duration: 0.5, ease: EASE_STANDARD }}
                 >
                   <h2 className="ig-heading-3 mb-4">Project Details</h2>
-                  <p className="text-neutral-500 leading-relaxed mb-8 text-sm">
+                  <p className="text-neutral-600 leading-relaxed mb-8 text-sm">
                     Fill in the details below and our team will reach out with a tailored solution. The more information you provide, the better we can help.
                   </p>
 
@@ -199,7 +199,7 @@ export default function ContactClient() {
 
                   {/* Process steps */}
                   <div className="space-y-4">
-                    <h3 className="text-xs font-semibold text-neutral-400 uppercase tracking-wider">What happens next?</h3>
+                    <h3 className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">What happens next?</h3>
                     {[
                       { step: "01", text: "We review your project requirements" },
                       { step: "02", text: "Schedule a free discovery call" },

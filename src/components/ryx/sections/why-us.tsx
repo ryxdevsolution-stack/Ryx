@@ -51,7 +51,7 @@ export function WhyUsSection() {
               </motion.div>
             </div>
             <motion.div variants={FADE_UP_CHILD}>
-              <p className="text-sm text-neutral-400 max-w-xs leading-relaxed text-right hidden sm:block">
+              <p className="text-sm text-neutral-500 max-w-xs leading-relaxed text-right hidden sm:block">
                 We built RYX because great digital products shouldn&apos;t require a Fortune 500 budget.
               </p>
             </motion.div>
@@ -95,7 +95,7 @@ export function WhyUsSection() {
                 <Clock size={16} className="text-white" />
               </div>
               <div>
-                <p className="text-xs text-neutral-400 font-mono mb-2">/ always-on</p>
+                <p className="text-xs text-neutral-600 font-mono mb-2">/ always-on</p>
                 <h3 className="text-lg font-semibold text-black leading-snug">We&apos;re in your timezone.</h3>
                 <p className="text-sm text-neutral-500 leading-relaxed mt-2">
                   Real humans, fast replies. No ticketing queues or 48-hour SLAs.
@@ -113,7 +113,7 @@ export function WhyUsSection() {
                 <Wrench size={16} className="text-white" />
               </div>
               <div>
-                <p className="text-xs text-neutral-400 font-mono mb-2">/ best tools</p>
+                <p className="text-xs text-neutral-600 font-mono mb-2">/ best tools</p>
                 <h3 className="text-lg font-semibold text-black leading-snug">Modern stack, no legacy baggage.</h3>
                 <p className="text-sm text-neutral-500 leading-relaxed mt-2">
                   Next.js, Flask, PostgreSQL, Supabase, Electron — the same tools powering production-grade products today.
@@ -149,7 +149,7 @@ export function WhyUsSection() {
             {HIGHLIGHT_STATS.map((s) => (
               <motion.div key={s.label} variants={POP_CHILD} className="text-center">
                 <p className="text-3xl sm:text-4xl font-bold text-black">{s.value}</p>
-                <p className="text-xs text-neutral-400 mt-1">{s.label}</p>
+                <p className="text-xs text-neutral-500 mt-1">{s.label}</p>
               </motion.div>
             ))}
           </SectionReveal>

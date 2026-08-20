@@ -5,9 +5,9 @@ import { Footer } from "@/components/ryx/sections/footer";
 import { BreadcrumbSchema } from "@/components/seo/breadcrumb-schema";
 
 export const metadata: Metadata = {
-  title: "GST Billing Software India — Valoryx by RYX Tech | Offline-First",
+  title: "GST Billing Software India — Valoryx, Offline-First",
   description:
-    "Valoryx is an offline-first GST billing software by RYX Tech, Coimbatore. Thermal printing, multi-branch, inventory, GST reports. Built for Indian small businesses. Contact for demo.",
+    "Valoryx is offline-first GST billing software. Thermal printing, multi-branch inventory and GST reports. Works without internet.",
   keywords: [
     "GST billing software india",
     "billing software coimbatore",
@@ -63,7 +63,7 @@ const PRODUCT_SCHEMA = {
     },
     contactPoint: {
       "@type": "ContactPoint",
-      telephone: "+91-8667258008",
+      telephone: "+91-9003523067",
       email: "ryxtechie@gmail.com",
     },
   },
@@ -112,7 +112,7 @@ const FAQ_SCHEMA = {
       name: "How much does Valoryx cost?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Valoryx pricing depends on the number of users and branches. Contact us on WhatsApp at +91-8667258008 or email ryxtechie@gmail.com for a demo and pricing tailored to your business size.",
+        text: "Valoryx pricing depends on the number of users and branches. Contact us on WhatsApp at +91-9003523067 or email ryxtechie@gmail.com for a demo and pricing tailored to your business size.",
       },
     },
   ],
@@ -408,7 +408,7 @@ export default function GstBillingSoftwarePage() {
             <div className="flex flex-wrap gap-3">
               {[
                 { href: "/services", label: "All Services" },
-                { href: "/services/custom-software-development", label: "Custom Software" },
+                { href: "/services/custom-software-development", label: "Custom Software Development" },
                 { href: "/services/web-application-development", label: "Web App Development" },
                 { href: "/services/web-design-coimbatore", label: "Web Design" },
                 { href: "/portfolio", label: "Portfolio" },

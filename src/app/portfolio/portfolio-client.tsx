@@ -10,8 +10,8 @@ import { EASE_STANDARD } from "@/components/ryx/motion";
 import { Particles } from "@/components/ui/particles";
 import { ProjectModal } from "@/components/ryx/project-modal";
 import { PortfolioGridSection } from "@/components/ryx/sections/portfolio-grid";
-import { DashboardCard } from "@/components/ryx/cards/dashboard-card";
-import { CodeCard } from "@/components/ryx/cards/code-card";
+import { ProjectPreviewCard } from "@/components/ryx/cards/project-preview-card";
+import { getPortfolioStats } from "@/lib/projects";
 import type { ProjectCard } from "@/lib/github";
 
 const ContactCTASection = dynamic(
@@ -30,11 +30,8 @@ const Footer = dynamic(
   { loading: () => <div className="min-h-[40vh] bg-ig-dark" /> }
 );
 
-const HERO_STATS = [
-  { value: "4", label: "Projects" },
-  { value: "2", label: "Live SaaS" },
-  { value: "10+", label: "Technologies" },
-] as const;
+// Derived from the project list so the counters can never drift from the grid
+const HERO_STATS = getPortfolioStats();
 
 interface PortfolioClientProps {
   projects: ProjectCard[];
@@ -42,6 +39,7 @@ interface PortfolioClientProps {
 
 export default function PortfolioClient({ projects }: PortfolioClientProps) {
   const [activeProject, setActiveProject] = useState<ProjectCard | null>(null);
+  const featured = projects.filter((p) => p.featured);
 
   return (
     <>
@@ -109,34 +107,37 @@ export default function PortfolioClient({ projects }: PortfolioClientProps) {
                 </motion.div>
               </div>
 
-              {/* Right — floating project cards */}
-              {projects.length >= 2 && (
-                <div className="hidden lg:block relative h-[520px] pointer-events-none select-none">
-                  {/* Card 1 — top left, slightly rotated */}
-                  <motion.div
-                    className="absolute top-0 left-0 w-[54%]"
-                    initial={{ opacity: 0, y: 40, rotate: -2 }}
-                    animate={{ opacity: 1, y: 0, rotate: -3 }}
-                    transition={{ duration: 0.8, delay: 0.3, ease: EASE_STANDARD }}
-                    style={{ filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.4))' }}
-                  >
-                    {projects[0].cardStyle === 'dashboard'
-                      ? <DashboardCard project={projects[0]} onClick={() => {}} />
-                      : <CodeCard project={projects[0]} onClick={() => {}} />}
-                  </motion.div>
-
-                  {/* Card 2 — bottom right, overlap */}
-                  <motion.div
-                    className="absolute bottom-0 right-0 w-[54%]"
-                    initial={{ opacity: 0, y: 40, rotate: 2 }}
-                    animate={{ opacity: 1, y: 0, rotate: 3 }}
-                    transition={{ duration: 0.8, delay: 0.5, ease: EASE_STANDARD }}
-                    style={{ filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.4))' }}
-                  >
-                    {projects[2]?.cardStyle === 'dashboard'
-                      ? <DashboardCard project={projects[2]} onClick={() => {}} />
-                      : <CodeCard project={projects[2] ?? projects[1]} onClick={() => {}} />}
-                  </motion.div>
+              {/* Right — the two live products, real screenshots */}
+              {featured.length > 0 && (
+                <div className="hidden lg:block relative h-[600px] select-none">
+                  {/* Keeps the heading outline sequential: h1 -> h2 -> card h3s */}
+                  <h2 className="sr-only">Live products</h2>
+                  {featured.slice(0, 2).map((project, i) => (
+                    <motion.div
+                      key={project.slug}
+                      className={
+                        i === 0
+                          ? "absolute top-0 left-0 w-[58%]"
+                          : "absolute bottom-0 right-0 w-[58%] z-10"
+                      }
+                      initial={{ opacity: 0, y: 40, rotate: i === 0 ? -2 : 2 }}
+                      animate={{ opacity: 1, y: 0, rotate: i === 0 ? -3 : 3 }}
+                      transition={{
+                        duration: 0.8,
+                        delay: 0.3 + i * 0.2,
+                        ease: EASE_STANDARD,
+                      }}
+                      style={{ filter: "drop-shadow(0 20px 40px rgba(0,0,0,0.45))" }}
+                    >
+                      <ProjectPreviewCard
+                        project={project}
+                        onClick={() => setActiveProject(project)}
+                        variant="dark"
+                        priority={i === 0}
+                        compact
+                      />
+                    </motion.div>
+                  ))}
                 </div>
               )}
 

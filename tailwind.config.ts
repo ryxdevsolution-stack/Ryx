@@ -58,6 +58,12 @@ const config: Config = {
           "text-light-muted": "#AAA9AD",
           "border-light": "#DADADB",
           green: "#16DD47",
+          // Same hue (135) and saturation as `green`, darkened to L=0.28 so it
+          // clears WCAG AA on light surfaces: 4.96:1 on white, 4.55:1 on #f5f5f5.
+          // The brand green measures 1.83:1 on white — fine on dark (10.96:1),
+          // unreadable on light. Use this token for green TEXT on light backgrounds;
+          // keep `green` for dark sections, fills, borders and dots.
+          "green-text": "#0D822A",
           "white-10": "rgba(255, 255, 255, 0.1)",
           "white-5": "rgba(255, 255, 255, 0.05)",
           "white-3": "rgba(255, 255, 255, 0.03)",

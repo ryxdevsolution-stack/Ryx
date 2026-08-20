@@ -24,7 +24,7 @@ const VALUES = [
   {
     icon: Target,
     title: "Innovation First",
-    description: "We embrace cutting-edge technologies to deliver future-ready solutions that keep you ahead of the curve.",
+    description: "We pick tools for how well they fit the problem, not how new they are — and we tell you why we chose them.",
   },
   {
     icon: Heart,
@@ -34,7 +34,7 @@ const VALUES = [
   {
     icon: Zap,
     title: "Agile Delivery",
-    description: "Fast, efficient, and flexible development process that adapts seamlessly to your evolving needs.",
+    description: "Short build cycles, so you see working software early and can change direction before it gets expensive.",
   },
 ] as const
 
@@ -155,8 +155,9 @@ export default function AboutClient() {
                 <h3 className="ig-heading-4 mb-3">Our Mission</h3>
                 <p className="text-sm text-neutral-500 leading-relaxed">
                   To build software that solves real business problems — not just demos.
-                  Valoryx exists because we needed better billing software. Chendur &amp; Co
-                  needed leads through WhatsApp. BigTeam needed a team management platform.
+                  Valoryx exists because shopkeepers needed billing that survives a dropped
+                  connection. Acadrix exists because schools were running attendance on paper.
+                  Garment OS exists because factory floors were tracking production in Excel.
                   We build what businesses actually use.
                 </p>
               </motion.div>

@@ -232,7 +232,7 @@ export default function ServicesClient() {
         {/* ── Dedicated Service Pages — internal links for SEO ── */}
         <section className="bg-neutral-50 border-t border-neutral-100 py-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <p className="text-xs font-semibold tracking-widest uppercase text-neutral-400 mb-6">Explore by service</p>
+            <p className="text-xs font-semibold tracking-widest uppercase text-neutral-600 mb-6">Explore by service</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {[
                 { label: "Web Design Coimbatore", href: "/services/web-design-coimbatore", desc: "Responsive, SEO-optimized websites" },

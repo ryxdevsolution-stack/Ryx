@@ -178,7 +178,7 @@ export default function TermsClient() {
               </p>
 
               <div className="mt-12 pt-8 border-t border-neutral-200">
-                <p className="text-sm text-neutral-400">
+                <p className="text-sm text-neutral-500">
                   &copy; {CURRENT_YEAR} {SITE_CONFIG.company.name}. {SITE_CONFIG.company.city}, {SITE_CONFIG.company.state}, {SITE_CONFIG.company.country}.
                 </p>
               </div>

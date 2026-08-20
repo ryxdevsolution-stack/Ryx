@@ -5,9 +5,9 @@ import { Footer } from "@/components/ryx/sections/footer";
 import { BreadcrumbSchema } from "@/components/seo/breadcrumb-schema";
 
 export const metadata: Metadata = {
-  title: "Web Application Development Coimbatore — Full-Stack Solutions | RYX Tech",
+  title: "Web App Development — React, Python, PostgreSQL",
   description:
-    "Custom web application development in Coimbatore. React, Next.js, Python, Flask, PostgreSQL, Supabase. Admin dashboards, REST APIs, role-based access. From Rs.80,000. RYX Tech.",
+    "Custom web apps with React, Next.js, Python and PostgreSQL. Admin dashboards, REST APIs, role-based access. From Rs.80,000.",
   keywords: [
     "web application development coimbatore",
     "web app development india",
@@ -51,7 +51,7 @@ const SERVICE_SCHEMA = {
     },
     contactPoint: {
       "@type": "ContactPoint",
-      telephone: "+91-8667258008",
+      telephone: "+91-9003523067",
       email: "ryxtechie@gmail.com",
       contactType: "customer service",
     },
@@ -331,7 +331,7 @@ export default function WebApplicationDevelopmentPage() {
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
               {TECH_STACK.map(({ category, items }) => (
                 <div key={category}>
-                  <p className="text-xs font-semibold uppercase tracking-widest text-neutral-400 mb-3">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-neutral-500 mb-3">
                     {category}
                   </p>
                   <ul className="space-y-2">
@@ -452,7 +452,7 @@ export default function WebApplicationDevelopmentPage() {
               {[
                 { href: "/services", label: "All Services" },
                 { href: "/services/web-design-coimbatore", label: "Web Design" },
-                { href: "/services/custom-software-development", label: "Custom Software" },
+                { href: "/services/custom-software-development", label: "Custom Software Development" },
                 { href: "/services/gst-billing-software", label: "GST Billing Software" },
                 { href: "/portfolio", label: "Portfolio" },
                 { href: "/pricing", label: "Pricing" },

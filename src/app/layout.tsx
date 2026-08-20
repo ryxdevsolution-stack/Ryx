@@ -46,17 +46,25 @@ export const viewport: Viewport = {
 // Top-tier SEO metadata
 export const metadata: Metadata = {
   title: {
-    default: "RYX Tech — Software Company in Coimbatore",
+    default: "RYX Tech — Custom Software Development Company in India",
     template: "%s | RYX Tech",
   },
   description:
-    "RYX Tech — Coimbatore software company. Valoryx GST billing, web apps, business websites. Direct developer access, WhatsApp support.",
+    "RYX Tech builds custom software for Indian businesses — bespoke ERP, GST billing, web applications and business automation. Fixed scope, no licence fees, direct developer access. Based in Coimbatore, delivering across India.",
   keywords: [
+    // Custom / software development — primary national head terms
+    "custom software development", "custom software development company",
+    "custom software development company in india", "custom software development services",
+    "software development company", "software development company in india",
+    "bespoke software development", "enterprise software development india",
+    "custom application development", "software product development company",
+    "business process automation company india", "custom erp development india",
+    "internal tools development", "legacy software modernization",
     // Product
     "billing software india", "GST billing software", "GST invoicing app", "offline billing software",
     "Valoryx billing", "invoice software coimbatore", "billing app tamil nadu",
     // Services
-    "web development coimbatore", "website design coimbatore", "custom software development india",
+    "web development coimbatore", "website design coimbatore",
     "full-stack web applications", "business website coimbatore", "landing page design india",
     "flask python web development", "react developer coimbatore",
     "next.js development company india",
@@ -82,9 +90,9 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: "https://ryxtech.in",
     siteName: "RYX Tech",
-    title: "RYX Tech — Software Company in Coimbatore",
+    title: "RYX Tech — Custom Software Development Company in India",
     description:
-      "Coimbatore-based software company. We build Valoryx (GST billing), full-stack web apps, and business websites. Direct developer access. India & worldwide.",
+      "Custom software built to your process: ERP, GST billing, web applications and automation. You own the code and talk straight to the developers. Coimbatore-based, delivering across India.",
     images: [
       {
         url: "/og-image.jpg",
@@ -98,9 +106,9 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@ryxdev",
     creator: "@ryxdev",
-    title: "RYX Tech — Software Company in Coimbatore",
+    title: "RYX Tech — Custom Software Development Company in India",
     description:
-      "Coimbatore software company. GST billing, web apps, websites. Direct developer access. India & worldwide.",
+      "Custom software, ERP, GST billing and web apps for Indian businesses. Own the code, no licence fees, direct developer access.",
     images: ["/og-image.jpg"],
   },
   icons: {
@@ -173,6 +181,7 @@ export default function RootLayout({
         {
           "@type": "ContactPoint",
           "contactType": "Customer Service",
+          "telephone": "+91-9003523067",
           "email": "ryxtechie@gmail.com",
           "availableLanguage": ["English", "Tamil"],
           "areaServed": ["IN", "Worldwide"],
@@ -186,8 +195,8 @@ export default function RootLayout({
       ],
       "sameAs": [
         "https://github.com/ryxdevsolution-stack",
-        "https://instagram.com/ryx_tech",
-        "https://linkedin.com/company/ryxdev",
+        "https://www.instagram.com/ryx_tech/",
+        "https://www.linkedin.com/company/ryx-tech/",
         "https://x.com/ryxdev",
       ],
       "areaServed": [
@@ -214,6 +223,33 @@ export default function RootLayout({
       "@type": "Organization",
       "@id": "https://ryxtech.in/#organization",
       "name": "RYX Tech",
+      // Entity disambiguation. A similarly-named company ranks on overlapping queries,
+      // so these fields pin down exactly which organisation this is. Positive identity
+      // signals only — naming the other brand here would just associate us with it.
+      "legalName": "RYX Tech",
+      "alternateName": ["RYX", "RYX Technologies", "Ryx Tech Coimbatore"],
+      "description": "RYX Tech is a custom software development company founded in 2025 and based in Coimbatore, Tamil Nadu, India. It builds bespoke ERP systems, GST billing software, web applications, and business process automation for Indian small and medium businesses.",
+      "disambiguatingDescription": "A three-person custom software development studio founded in 2025 in Coimbatore, Tamil Nadu, India, known for the Valoryx offline-first GST billing product.",
+      "foundingDate": "2025",
+      "foundingLocation": {
+        "@type": "Place",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Coimbatore",
+          "addressRegion": "Tamil Nadu",
+          "addressCountry": "IN",
+        },
+      },
+      "knowsAbout": [
+        "Custom software development",
+        "Enterprise resource planning",
+        "GST billing and invoicing software",
+        "Business process automation",
+        "Web application development",
+        "React and Next.js development",
+        "Python automation",
+        "Offline-first application architecture",
+      ],
       "url": "https://ryxtech.in",
       "logo": {
         "@type": "ImageObject",
@@ -223,13 +259,14 @@ export default function RootLayout({
       },
       "sameAs": [
         "https://github.com/ryxdevsolution-stack",
-        "https://instagram.com/ryx_tech",
-        "https://linkedin.com/company/ryx-tech",
+        "https://www.instagram.com/ryx_tech/",
+        "https://www.linkedin.com/company/ryx-tech/",
         "https://x.com/ryxdev",
       ],
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "customer support",
+        "telephone": "+91-9003523067",
         "email": "ryxtechie@gmail.com",
         "availableLanguage": ["English", "Tamil"],
       },

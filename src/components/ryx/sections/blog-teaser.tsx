@@ -81,9 +81,9 @@ export function BlogTeaserSection({ posts }: BlogTeaserSectionProps) {
                     <span className="text-xs px-3 py-1 rounded-full bg-neutral-100 text-neutral-500 font-medium">
                       {post.category}
                     </span>
-                    <span className="text-xs text-neutral-400">{post.date}</span>
+                    <span className="text-xs text-neutral-500">{post.date}</span>
                     <span className="text-neutral-200">·</span>
-                    <span className="text-xs text-neutral-400">{post.readTime}</span>
+                    <span className="text-xs text-neutral-500">{post.readTime}</span>
                   </div>
 
                   {/* Title */}

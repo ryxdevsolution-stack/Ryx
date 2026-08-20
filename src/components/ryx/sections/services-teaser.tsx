@@ -28,7 +28,7 @@ const SERVICES = [
   {
     icon: Palette,
     title: "UI/UX Design",
-    desc: "Clean, modern interfaces designed in-house — from Valoryx dashboards to Boutique's luxury aesthetic.",
+    desc: "Clean, modern interfaces designed in-house — from Valoryx billing dashboards to Acadrix's multi-role campus screens.",
   },
   {
     icon: TrendingUp,

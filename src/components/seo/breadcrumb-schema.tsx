@@ -23,11 +23,13 @@ export function BreadcrumbSchema({ items }: BreadcrumbSchemaProps) {
     })),
   };
 
-  // Safe: JSON-LD is hardcoded structured data from page components, no user input
+  // Escape `<` so a stray "</script>" in any value cannot terminate the tag early
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbList) }}
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(breadcrumbList).replace(/</g, "\\u003c"),
+      }}
     />
   );
 }

@@ -13,7 +13,7 @@ const STEPS = [
     number: "01",
     title: "Discover & Define",
     description:
-      "We dive deep into your goals, audience, and market to uncover insights and define a clear direction for your project.",
+      "We work through your goals, your customers, and your competitors until the scope is specific enough to price.",
     icons: [Search, Layers, Rocket],
   },
   {

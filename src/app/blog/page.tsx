@@ -6,11 +6,20 @@ import { Navbar } from "@/components/ryx/navbar";
 import { Footer } from "@/components/ryx/sections/footer";
 import { BlogBeamHeroWrapper } from "@/components/ryx/blog-beam-hero-wrapper";
 import { BreadcrumbSchema } from "@/components/seo/breadcrumb-schema";
+import { JsonLd, ORG_REF, webPageSchema } from "@/components/seo/json-ld";
 
 export const metadata: Metadata = {
-  title: "Blog — Web Dev & Business Insights",
+  title: "Blog — Custom Software & Web Development",
   description:
-    "Articles on web development, GST billing software, custom software, and growing your business online. By RYX Tech, Coimbatore.",
+    "Practical writing on custom software, GST billing, ERP and business automation for Indian companies — by the developers at RYX Tech.",
+  keywords: [
+    "custom software development blog",
+    "software development india blog",
+    "gst billing software guide",
+    "erp for indian sme",
+    "web development cost india",
+    "business automation india",
+  ],
   alternates: { canonical: "https://ryxtech.in/blog" },
   openGraph: {
     title: "Blog — Web Dev & Business Insights",
@@ -58,9 +67,9 @@ function PostCard({ post, size = "compact" }: { post: BlogPostMeta; size?: CardS
         <div className="relative z-10 p-8 sm:p-10 flex flex-col gap-4">
           <div className="flex items-center gap-3 flex-wrap">
             <span className="text-xs px-3 py-1 rounded-full bg-white/10 text-white/80 font-semibold">{post.category}</span>
-            <span className="text-xs text-white/35">{post.date}</span>
+            <span className="text-xs text-white/60">{post.date}</span>
             <span className="text-white/20">·</span>
-            <span className="text-xs text-white/35">{post.readTime}</span>
+            <span className="text-xs text-white/60">{post.readTime}</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold text-white leading-tight max-w-xl group-hover:text-white/90 transition-colors">{post.title}</h2>
           <p className="text-base text-white/55 leading-relaxed max-w-lg line-clamp-2">{post.excerpt}</p>
@@ -82,7 +91,7 @@ function PostCard({ post, size = "compact" }: { post: BlogPostMeta; size?: CardS
           <h2 className="text-2xl font-bold text-black leading-snug group-hover:text-neutral-700 transition-colors">{post.title}</h2>
           <p className="text-sm text-neutral-500 leading-relaxed flex-1">{post.excerpt}</p>
           <div className="flex items-center justify-between pt-4 border-t border-neutral-100">
-            <span className="text-xs text-neutral-400">{post.date} · {post.readTime}</span>
+            <span className="text-xs text-neutral-500">{post.date} · {post.readTime}</span>
             <span className="inline-flex items-center gap-1 text-sm font-semibold text-black group-hover:gap-2 transition-all duration-200">
               Read <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
             </span>
@@ -101,7 +110,7 @@ function PostCard({ post, size = "compact" }: { post: BlogPostMeta; size?: CardS
           <div className="flex-1 flex flex-col gap-3">
             <div className="flex items-center gap-2.5">
               <span className={`text-xs px-2.5 py-1 rounded-full font-semibold ${colors.pill}`}>{post.category}</span>
-              <span className="text-xs text-neutral-400">{post.date} · {post.readTime}</span>
+              <span className="text-xs text-neutral-500">{post.date} · {post.readTime}</span>
             </div>
             <h2 className="text-xl font-bold text-black leading-snug group-hover:text-neutral-700 transition-colors">{post.title}</h2>
           </div>
@@ -124,7 +133,7 @@ function PostCard({ post, size = "compact" }: { post: BlogPostMeta; size?: CardS
         <div className="flex-1 p-6 flex flex-col gap-3.5">
           <div className="flex items-center gap-2 flex-wrap">
             <span className={`text-xs px-2.5 py-1 rounded-full font-semibold ${colors.pill}`}>{post.category}</span>
-            <span className="text-xs text-neutral-400">{post.date}</span>
+            <span className="text-xs text-neutral-500">{post.date}</span>
           </div>
           <h2 className="text-xl font-bold text-black leading-snug group-hover:text-neutral-700 transition-colors line-clamp-3">{post.title}</h2>
           <p className="text-sm text-neutral-500 leading-relaxed flex-1 line-clamp-4">{post.excerpt}</p>
@@ -143,7 +152,7 @@ function PostCard({ post, size = "compact" }: { post: BlogPostMeta; size?: CardS
       <div className="flex-1 p-5 flex flex-col gap-3">
         <div className="flex items-center gap-2 flex-wrap">
           <span className={`text-[11px] px-2.5 py-0.5 rounded-full font-semibold ${colors.pill}`}>{post.category}</span>
-          <span className="text-[11px] text-neutral-400">{post.readTime}</span>
+          <span className="text-[11px] text-neutral-500">{post.readTime}</span>
         </div>
         <h2 className="text-base font-bold text-black leading-snug group-hover:text-neutral-700 transition-colors line-clamp-3">{post.title}</h2>
         <p className="text-xs text-neutral-500 leading-relaxed flex-1 line-clamp-3">{post.excerpt}</p>
@@ -155,12 +164,47 @@ function PostCard({ post, size = "compact" }: { post: BlogPostMeta; size?: CardS
   );
 }
 
+/** Blog + ItemList of posts so engines can enumerate articles without crawling each. */
+function blogSchema(posts: BlogPostMeta[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": "https://ryxtech.in/blog/#blog",
+    url: "https://ryxtech.in/blog",
+    name: "RYX Tech Blog",
+    description:
+      "Practical writing on custom software development, GST billing, ERP, web applications and business automation for Indian companies.",
+    inLanguage: "en-IN",
+    publisher: ORG_REF,
+    blogPost: posts.map((post) => ({
+      "@type": "BlogPosting",
+      headline: post.title,
+      description: post.excerpt,
+      datePublished: post.date,
+      dateModified: post.date,
+      url: `https://ryxtech.in/blog/${post.slug}`,
+      author: { "@type": "Organization", name: post.author },
+      publisher: ORG_REF,
+    })),
+  };
+}
+
 export default function BlogPage() {
   const posts = getAllPosts();
   const [featured, ...rest] = posts;
 
   return (
     <>
+      <JsonLd data={blogSchema(posts)} />
+      <JsonLd
+        data={webPageSchema({
+          path: "/blog",
+          title: "Blog — Custom Software, Web Development & Business Systems",
+          description:
+            "Practical writing on custom software development, GST billing, ERP and business automation for Indian companies.",
+          about: "Custom software development",
+        })}
+      />
       <BreadcrumbSchema items={[
         { name: "Home", url: "https://ryxtech.in" },
         { name: "Blog", url: "https://ryxtech.in/blog" },
@@ -216,7 +260,7 @@ export default function BlogPage() {
         <section className="bg-neutral-50 py-20 sm:py-28">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             {posts.length === 0 ? (
-              <p className="text-neutral-400 text-center py-20">
+              <p className="text-neutral-600 text-center py-20">
                 No articles yet. Check back soon.
               </p>
             ) : (

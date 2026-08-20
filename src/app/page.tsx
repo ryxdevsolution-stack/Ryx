@@ -4,9 +4,9 @@ import { Navbar } from "@/components/ryx/navbar";
 import { HeroSection } from "@/components/ryx/sections/hero";
 
 export const metadata: Metadata = {
-  title: "RYX Tech — Software Company in Coimbatore | Custom Web Apps & Billing Software",
+  title: "RYX Tech — Custom Software Development Company in India",
   description:
-    "RYX Tech builds custom software for Indian businesses — GST billing systems, full-stack web apps, and professional websites. Based in Coimbatore, Tamil Nadu. Direct developer access, WhatsApp support.",
+    "Custom software for Indian businesses: bespoke ERP, GST billing, web apps and automation. You own the code. Coimbatore-based, delivering India-wide.",
   keywords: [
     "software company Coimbatore",
     "web development Coimbatore",
@@ -144,7 +144,7 @@ export default function Home() {
         {/* White — Mid-page CTA: after social proof */}
         <section className="bg-white py-14 sm:py-16 border-t border-neutral-100">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <p className="text-xs font-semibold tracking-[0.18em] uppercase text-neutral-400 mb-4">Ready to build?</p>
+            <p className="text-xs font-semibold tracking-[0.18em] uppercase text-neutral-500 mb-4">Ready to build?</p>
             <h2 className="text-2xl sm:text-3xl font-bold text-black mb-4 leading-tight">
               Got a project in mind?<br className="hidden sm:block" /> Let&apos;s talk.
             </h2>

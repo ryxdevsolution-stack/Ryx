@@ -1,10 +1,28 @@
 ---
-title: "How We Built Valoryx: An Offline-First GST Billing App"
-excerpt: "A technical deep-dive into building desktop billing software that works without internet — and syncs seamlessly when connected."
-date: "2025-01-20"
-readTime: "6 min read"
-category: "Case Study"
-author: "RYX Tech"
+title: 'How We Built Valoryx: An Offline-First GST Billing App'
+excerpt: How we built desktop billing software that keeps working without internet, and what it takes to sync it back without conflicts.
+summary: Valoryx is built offline-first because retail billing cannot pause for a network. Bills are written to a local SQLite database inside an Electron desktop app and confirmed to the user immediately, then a background sync pushes them to PostgreSQL when connectivity returns. Conflicts are avoided by making the local device authoritative for its own bills and never editing the same record from two places.
+date: '2025-01-20'
+updated: '2026-08-20'
+readTime: 6 min read
+category: Case Study
+author: RYX Tech
+topics:
+- Offline-first architecture
+- Electron
+- SQLite
+- Data synchronisation
+- GST billing
+- Valoryx
+faqs:
+- q: What does offline-first mean in software architecture?
+  a: The local device is the primary store rather than a cache. The application reads and writes locally and treats the network as an optional background process. The user never waits for a server, and losing connectivity changes nothing about what the app can do.
+- q: How does Valoryx sync data without conflicts?
+  a: Each device owns the bills it creates, so two devices never edit the same record. Bills queue locally with a device identifier and sequence number, then upload when a connection appears. Because records are append-only rather than mutable, there is nothing to merge.
+- q: Why use Electron instead of a web app for billing software?
+  a: Thermal printer access and guaranteed local storage. Browsers restrict direct printer control and can clear local storage without warning. An Electron desktop app talks to the printer directly and owns its database file, which is what counter billing needs.
+- q: Can offline-first architecture work for other kinds of business software?
+  a: Yes, wherever work continues when the network does not — field service, warehouse scanning, attendance, delivery. It fits poorly where multiple users must edit the same record simultaneously, since that reintroduces the conflict problem append-only billing avoids.
 ---
 
 ## The Problem

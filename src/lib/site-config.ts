@@ -4,6 +4,10 @@ export const SITE_CONFIG = {
     shortName: "RYX",
     siteUrl: "https://ryxtech.in",
     email: "ryxtechie@gmail.com",
+    // Canonical contact number. NAP consistency matters for local SEO and for the
+    // answers AI engines give — never hardcode a number anywhere else, import this.
+    phone: "+919003523067",
+    phoneDisplay: "+91 90035 23067",
     whatsapp: "https://wa.me/919003523067",
     city: "Coimbatore",
     state: "Tamil Nadu",

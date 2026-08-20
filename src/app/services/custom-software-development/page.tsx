@@ -5,26 +5,41 @@ import { Footer } from "@/components/ryx/sections/footer";
 import { BreadcrumbSchema } from "@/components/seo/breadcrumb-schema";
 
 export const metadata: Metadata = {
-  title: "Custom Software Development Coimbatore — IT Company | RYX Tech",
+  title: "Custom Software Development Company in India",
   description:
-    "Custom software development in Coimbatore. Automation, billing software, ERP-like systems, Python automation. RYX Tech — software company in Coimbatore. Contact us today.",
+    "Bespoke ERP, billing, automation and internal tools for Indian businesses. You own the code, no licence fees. Automation from Rs.20,000.",
   keywords: [
+    // National head terms
+    "custom software development",
+    "custom software development company",
+    "custom software development company in india",
+    "custom software development services",
+    "bespoke software development india",
+    "enterprise software development india",
+    "software development company india",
+    "custom application development india",
+    "business process automation software india",
+    "custom erp development india",
+    "software product development company",
+    "offshore software development india",
+    // Capability terms
+    "python automation services",
+    "custom inventory management software",
+    "custom billing software development",
+    "internal tools development",
+    "legacy software modernization india",
+    // Local qualifier
     "custom software development coimbatore",
     "software development company coimbatore",
-    "software company coimbatore",
     "IT company coimbatore",
-    "python automation coimbatore",
-    "billing software coimbatore",
-    "ERP software coimbatore",
-    "business software development india",
   ],
   alternates: {
     canonical: "https://ryxtech.in/services/custom-software-development",
   },
   openGraph: {
-    title: "Custom Software Development Coimbatore | RYX Tech",
+    title: "Custom Software Development Company in India | RYX Tech",
     description:
-      "RYX Tech is a software company in Coimbatore building custom automation tools, billing software, and ERP-like systems for Indian businesses.",
+      "Bespoke software built to your process — ERP, billing, automation and internal tools for Indian businesses. Fixed scope, no licence fees, direct developer access.",
     url: "https://ryxtech.in/services/custom-software-development",
     siteName: "RYX Tech",
     locale: "en_IN",
@@ -36,9 +51,9 @@ export const metadata: Metadata = {
 const SERVICE_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "Custom Software Development Coimbatore",
+  name: "Custom Software Development",
   description:
-    "Custom software development for Indian businesses. RYX Tech builds automation tools, billing software, ERP-like systems, and Python-powered business solutions in Coimbatore.",
+    "Custom software development for Indian businesses. RYX Tech builds bespoke ERP systems, billing software, business process automation, and internal tools — delivered on fixed scope with direct access to the developers who write the code.",
   provider: {
     "@type": "Organization",
     name: "RYX Tech",
@@ -51,16 +66,26 @@ const SERVICE_SCHEMA = {
     },
     contactPoint: {
       "@type": "ContactPoint",
-      telephone: "+91-8667258008",
+      telephone: "+91-9003523067",
       email: "ryxtechie@gmail.com",
       contactType: "customer service",
     },
   },
   areaServed: [
-    { "@type": "City", name: "Coimbatore" },
     { "@type": "Country", name: "India" },
+    { "@type": "AdministrativeArea", name: "Tamil Nadu" },
+    { "@type": "City", name: "Coimbatore" },
   ],
   serviceType: "Custom Software Development",
+  // Prices AI engines can quote directly instead of guessing
+  offers: {
+    "@type": "AggregateOffer",
+    priceCurrency: "INR",
+    lowPrice: "20000",
+    highPrice: "300000",
+    offerCount: "3",
+    availability: "https://schema.org/InStock",
+  },
   url: "https://ryxtech.in/services/custom-software-development",
 };
 
@@ -118,7 +143,7 @@ const SPEAKABLE_SCHEMA = {
   "@type": "WebPage",
   "@id": "https://ryxtech.in/services/custom-software-development/#webpage",
   "url": "https://ryxtech.in/services/custom-software-development",
-  "name": "Custom Software Development Coimbatore — IT Company | RYX Tech",
+  "name": "Custom Software Development Company in India | RYX Tech",
   "speakable": {
     "@type": "SpeakableSpecification",
     "cssSelector": ["h1", "h2", ".speakable", "dl dt", "dl dd"],
@@ -126,7 +151,7 @@ const SPEAKABLE_SCHEMA = {
   "about": {
     "@type": "Thing",
     "name": "Custom Software Development",
-    "description": "Custom software development for Indian businesses — automation tools, billing software, ERP-like systems, and Python-powered business solutions by RYX Tech in Coimbatore.",
+    "description": "The practice of building software to a specific organisation's process rather than adapting the organisation to off-the-shelf software. RYX Tech delivers custom ERP, billing, automation and internal tools for Indian businesses.",
   },
   "isPartOf": { "@id": "https://ryxtech.in/#website" },
 };
@@ -198,19 +223,21 @@ export default function CustomSoftwareDevelopmentPage() {
         <section className="bg-[#0a0a0a] text-white pt-32 pb-20 px-4">
           <div className="max-w-5xl mx-auto">
             <p className="text-xs font-semibold tracking-widest uppercase text-white/40 mb-4">
-              RYX Tech · Software Company · Coimbatore, India
+              RYX Tech · Custom Software Development · India
             </p>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-              Custom Software Development Coimbatore —{" "}
+              Custom Software Development Company{" "}
               <span className="text-white/60">
-                Automation, Billing Tools and Business Systems
+                for Indian Businesses
               </span>
             </h1>
-            <p className="text-lg text-white/70 max-w-2xl mb-8">
-              We build software that fits your business — not the other way around.
-              Automation tools, billing software, ERP-like systems, and Python-powered
-              solutions for Indian companies. Based in Coimbatore, serving businesses
-              across India.
+            {/* Answer-first paragraph: written so an AI engine can quote it whole */}
+            <p className="speakable text-lg text-white/70 max-w-2xl mb-8">
+              RYX Tech builds custom software for businesses across India — ERP and
+              inventory systems, GST billing tools, process automation, and internal
+              dashboards. You own the code, pay once instead of per seat per month, and
+              talk directly to the developers building it. We work from Coimbatore, Tamil
+              Nadu and deliver remotely nationwide.
             </p>
             <div className="flex flex-wrap gap-4">
               <Link

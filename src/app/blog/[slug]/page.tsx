@@ -6,6 +6,7 @@ import { getAllPostSlugs, getPost } from "@/lib/blog";
 import { Navbar } from "@/components/ryx/navbar";
 import { Footer } from "@/components/ryx/sections/footer";
 import { BreadcrumbSchema } from "@/components/seo/breadcrumb-schema";
+import { JsonLd, faqSchema } from "@/components/seo/json-ld";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -20,7 +21,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const post = getPost(slug);
   if (!post) return {};
   return {
-    title: `${post.title} | RYX Tech Blog`,
+    // `absolute` suppresses the "| RYX Tech" template. Article titles are already
+    // long and keyword-bearing; spending 11 characters on the brand pushes the
+    // meaningful part past the SERP truncation point.
+    title: { absolute: post.seoTitle ?? post.title },
+    // excerpt, not summary — summaries are full answer paragraphs and blow past
+    // the ~160 char meta description limit
     description: post.excerpt,
     alternates: { canonical: `https://ryxtech.in/blog/${slug}` },
     openGraph: {
@@ -28,7 +34,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: post.excerpt,
       type: "article",
       publishedTime: post.date,
-      modifiedTime: post.date,
+      modifiedTime: post.updated,
       authors: ["RYX Tech"],
       url: `https://ryxtech.in/blog/${slug}`,
       images: [{ url: `/api/og?title=${encodeURIComponent(post.title)}`, width: 1200, height: 630, alt: post.title }],
@@ -61,10 +67,21 @@ export default async function BlogPostPage({ params }: PageProps) {
     headline: post.title,
     description: post.excerpt,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.updated,
     url: `https://ryxtech.in/blog/${slug}`,
     inLanguage: "en-IN",
+    articleSection: post.category,
     wordCount: post.content.split(/\s+/).length,
+    ...(post.summary && { abstract: post.summary }),
+    ...(post.topics?.length && {
+      about: post.topics.map((topic) => ({ "@type": "Thing", name: topic })),
+      keywords: post.topics.join(", "),
+    }),
+    // Marks the answer-first summary as the quotable passage for voice/AI engines
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", ".speakable"],
+    },
     image: {
       "@type": "ImageObject",
       url: "https://ryxtech.in/og-image.jpg",
@@ -108,6 +125,9 @@ export default async function BlogPostPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      {post.faqs?.length ? (
+        <JsonLd data={faqSchema(post.faqs.map((f) => ({ question: f.q, answer: f.a })))} />
+      ) : null}
       <Navbar />
       <main>
         {/* Article hero */}
@@ -162,6 +182,19 @@ export default async function BlogPostPage({ params }: PageProps) {
         {/* Article body */}
         <section className="bg-white py-16 sm:py-24">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            {/* Answer-first summary. Placed above the fold of the body so both readers
+                and answer engines get the conclusion before the argument. */}
+            {post.summary && (
+              <div className="mb-12 rounded-2xl border-l-4 border-ig-green bg-neutral-50 px-6 py-5">
+                <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-neutral-600">
+                  Short answer
+                </p>
+                <p className="speakable text-base leading-relaxed text-neutral-800">
+                  {post.summary}
+                </p>
+              </div>
+            )}
+
             {/* HTML from our own static MDX files — no user input */}
             <article
               className="prose prose-neutral prose-lg max-w-none
@@ -179,6 +212,24 @@ export default async function BlogPostPage({ params }: PageProps) {
                 prose-table:text-sm prose-th:text-left prose-th:font-semibold"
               dangerouslySetInnerHTML={{ __html: mdToHtml(post.content) }}
             />
+
+            {/* FAQ — mirrors the FAQPage schema exactly. Google requires the marked-up
+                Q&A to be visible on the page, so these are never schema-only. */}
+            {post.faqs?.length ? (
+              <section className="mt-16" aria-labelledby="post-faq-heading">
+                <h2 id="post-faq-heading" className="mb-6 text-2xl font-bold text-black">
+                  Frequently asked questions
+                </h2>
+                <dl className="divide-y divide-neutral-200 border-t border-neutral-200">
+                  {post.faqs.map((faq) => (
+                    <div key={faq.q} className="py-5">
+                      <dt className="mb-2 font-semibold text-black">{faq.q}</dt>
+                      <dd className="leading-relaxed text-neutral-600">{faq.a}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            ) : null}
 
             {/* Service CTA */}
             <div className="mt-16 rounded-2xl bg-neutral-950 px-8 py-10 text-center">
@@ -209,7 +260,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                 />
                 All articles
               </Link>
-              <div className="text-sm text-neutral-400">
+              <div className="text-sm text-neutral-500">
                 Written by{" "}
                 <Link href="/about" className="text-black font-medium hover:underline">
                   RYX Tech
