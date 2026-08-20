@@ -10,7 +10,14 @@
 /coverage
 
 # next.js
-/.next/
+# Build output IS committed: we build locally, push, and the server pulls and
+# restarts. Building on the VPS spikes CPU/RAM and degrades the live site.
+# Only what `next start` never reads at runtime is excluded.
+# NOTE: gitignore has no trailing comments — each comment needs its own line.
+/.next/cache/
+/.next/trace
+/.next/types/
+/.next/diagnostics/
 /out/
 
 # production

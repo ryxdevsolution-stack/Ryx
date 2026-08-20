@@ -1,0 +1,29 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /_next/
+
+User-Agent: GPTBot
+Allow: /
+
+User-Agent: ChatGPT-User
+Allow: /
+
+User-Agent: ClaudeBot
+Allow: /
+
+User-Agent: anthropic-ai
+Allow: /
+
+User-Agent: PerplexityBot
+Allow: /
+
+User-Agent: Googlebot
+Allow: /
+
+User-Agent: Applebot
+Allow: /
+
+Host: https://ryxtech.in
+Sitemap: https://ryxtech.in/sitemap.xml
