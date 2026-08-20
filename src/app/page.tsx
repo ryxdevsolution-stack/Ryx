@@ -118,6 +118,8 @@ const speakableSchema = {
   },
   "mentions": [
     { "@type": "SoftwareApplication", "name": "Valoryx", "description": "Offline-first GST billing and inventory software for Indian SMEs" },
+    { "@type": "SoftwareApplication", "name": "Acadrix", "description": "Multi-role school management platform for K-12 institutions in India" },
+    { "@type": "SoftwareApplication", "name": "SuiteZai", "description": "AI invoice and quotation generator with in-browser OCR and 30+ templates" },
     { "@type": "Place", "name": "Coimbatore", "address": { "@type": "PostalAddress", "addressRegion": "Tamil Nadu", "addressCountry": "IN" } },
   ],
 };

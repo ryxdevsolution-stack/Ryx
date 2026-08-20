@@ -7,6 +7,7 @@ const CLIENTS = [
   "Valoryx",
   "BigTeam",
   "Acadrix",
+  "SuiteZai",
   "Garment OS",
   "SRT Digital",
   "Next.js",

@@ -77,7 +77,7 @@ const ABOUT_FAQ = [
   {
     question: "What has RYX Tech built?",
     answer:
-      "Valoryx, an offline-first GST billing and inventory platform for Indian retailers; Acadrix, a multi-role school management system for K-12 institutions; Garment OS, a multi-tenant production ERP for garment factories; BigTeam, a community engagement platform; plus client platforms including SRT Digital Solutions and JB Web.",
+      "Valoryx, an offline-first GST billing and inventory platform for Indian retailers; Acadrix, a multi-role school management system for K-12 institutions; SuiteZai, an AI invoice and quotation generator; Garment OS, a multi-tenant production ERP for garment factories; BigTeam, a community engagement platform; plus client platforms including SRT Digital Solutions and JB Web.",
   },
 ];
 

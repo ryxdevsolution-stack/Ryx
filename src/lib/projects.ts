@@ -86,6 +86,22 @@ export const PROJECTS: readonly Project[] = [
     featured: true,
   },
   {
+    slug: "suitezai",
+    name: "SuiteZai",
+    category: "AI Document SaaS",
+    tagline: "AI invoice and quotation generator that runs in the browser.",
+    description:
+      "SuiteZai turns a receipt or a sentence into a finished invoice, quotation or proposal in about thirty seconds. An OCR scanner reads uploaded documents and auto-fills line items, an AI writer drafts descriptions and terms, and 30+ templates cover 50+ currencies with digital signatures and shareable tracked links. Document generation runs client-side in the browser rather than on a server, so nothing sensitive is stored remotely. Shipped as a freemium product with Free, Pro and Business tiers.",
+    liveUrl: "https://www.suitezai.com",
+    liveStatus: "live",
+    repo: null,
+    stack: ["Next.js", "React", "TypeScript", "AI OCR", "Vercel"],
+    preview: "/portfolio/suitezai.webp",
+    year: "2026",
+    kind: "product",
+    accent: "#1D4ED8",
+  },
+  {
     slug: "srt-digital",
     name: "SRT Digital Solutions",
     category: "Marketing Agency Platform",

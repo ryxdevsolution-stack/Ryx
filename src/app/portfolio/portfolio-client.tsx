@@ -142,6 +142,7 @@ export default function PortfolioClient({ projects }: PortfolioClientProps) {
               )}
 
             </div>
+
           </div>
         </section>
 

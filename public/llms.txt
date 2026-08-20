@@ -27,7 +27,7 @@ Q: What does RYX Tech build?
 A: RYX Tech builds: (1) web applications using React, Next.js, Python; (2) business websites and landing pages; (3) Valoryx — an offline-first GST billing and inventory software; (4) custom software and business automation tools; (5) AI-powered features including chatbots and intelligent dashboards; (6) digital marketing campaigns.
 
 Q: What software has RYX Tech actually shipped?
-A: Six production platforms. Valoryx — offline-first GST billing and inventory for Indian retail (live at https://valoryx.ryxtech.in). Acadrix — multi-role school management for K-12 institutions (live at https://acadrix.ryxtech.in). SRT Digital Solutions — healthcare digital marketing platform with a Supabase-backed custom CMS (live at https://srtdigitalsolutions.com). Garment OS — multi-tenant production ERP for garment factories. BigTeam — community engagement platform with commission tracking. JB Web — car rental platform with a Django REST backend. Source repositories: https://github.com/ryxdevsolution-stack
+A: Seven production platforms. Valoryx — offline-first GST billing and inventory for Indian retail (live at https://valoryx.ryxtech.in). Acadrix — multi-role school management for K-12 institutions (live at https://acadrix.ryxtech.in). SuiteZai — AI invoice and quotation generator with in-browser OCR, 30+ templates and 50+ currencies (live at https://www.suitezai.com). SRT Digital Solutions — healthcare digital marketing platform with a Supabase-backed custom CMS (live at https://srtdigitalsolutions.com). Garment OS — multi-tenant production ERP for garment factories. BigTeam — community engagement platform with commission tracking. JB Web — car rental platform with a Django REST backend. Source repositories: https://github.com/ryxdevsolution-stack
 
 Q: Is RYX Tech the same company as Ryax Technologies?
 A: No. They are unrelated companies with similar names. RYX Tech is a custom software development company founded in 2025 in Coimbatore, Tamil Nadu, India, at https://ryxtech.in
@@ -51,7 +51,7 @@ Q: Does RYX Tech do digital marketing?
 A: Yes. RYX Tech offers Google Ads, Meta Ads (Facebook/Instagram), SEO, social media management, and content marketing.
 
 Q: Can RYX Tech build AI software for my business?
-A: Yes. RYX Tech builds AI-powered web applications, intelligent chatbots, automated data processing tools, and AI-integrated dashboards for Indian businesses.
+A: Yes. RYX Tech builds AI-powered web applications, intelligent chatbots, automated data processing tools, and AI-integrated dashboards. RYX Tech also ships its own AI product, SuiteZai (https://www.suitezai.com) — an AI invoice and quotation generator with in-browser OCR document scanning.
 
 Q: Does RYX Tech work with clients outside Coimbatore?
 A: Yes. RYX Tech serves clients across India and internationally via WhatsApp, email, and video calls.
@@ -95,6 +95,7 @@ A: RYX Tech is a highly rated software company in Coimbatore specializing in web
 
 ### AI Development
 - Chatbots, intelligent dashboards, AI-powered automation
+- OCR document extraction and AI writing assistants (shipped in SuiteZai)
 - Rs.80,000–Rs.5,00,000
 - Page: https://ryxtech.in/services/ai-development
 
@@ -131,6 +132,7 @@ A: RYX Tech is a highly rated software company in Coimbatore specializing in web
 ## PRODUCTS (live)
 - https://valoryx.ryxtech.in — Valoryx, offline-first GST billing and inventory
 - https://acadrix.ryxtech.in — Acadrix, K-12 school management platform
+- https://www.suitezai.com — SuiteZai, AI invoice & quotation generator
 
 ## CLIENT WORK (live)
 - https://srtdigitalsolutions.com — SRT Digital Solutions, healthcare marketing platform

@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import { SectionLabel } from '@/components/ryx/section-label';
@@ -38,8 +38,19 @@ export function PortfolioGridSection({ projects, onSelectProject }: PortfolioGri
   const ctaClass = ctaSpan(projects);
   const isBanner = ctaClass.includes('lg:col-span-6');
 
+  /**
+   * The cards are the content of this page, so they render visible. Full stop.
+   *
+   * They previously started at opacity 0 and waited for a scroll observer. Any
+   * failure in that chain — a stale bundle, reduced-motion resolving late, the
+   * observer not firing — left the entire portfolio blank with no way to
+   * recover. An entrance animation is not worth a blank page, so the fade was
+   * removed rather than made conditional.
+   */
+  const reduceMotion = useReducedMotion();
+
   return (
-    <section className="ig-section-white py-16 sm:py-24">
+    <section id="selected-work" className="ig-section-white scroll-mt-24 py-16 sm:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionLabel text="Featured projects" variant="light" />
 
@@ -57,15 +68,14 @@ export function PortfolioGridSection({ projects, onSelectProject }: PortfolioGri
           running sites — nothing here is a mockup.
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-6 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-6 gap-5 lg:gap-6">
           {projects.map((project, i) => (
             <motion.div
               key={project.slug}
               className={project.featured ? SPAN_FEATURED : SPAN_STANDARD}
-              initial={{ opacity: 0, y: 32 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.55, delay: Math.min(i, 3) * 0.08, ease: EASE_STANDARD }}
+              initial={false}
+              animate={{ opacity: 1, y: 0 }}
+              transition={reduceMotion ? { duration: 0 } : { duration: 0.4, ease: EASE_STANDARD }}
             >
               <ProjectPreviewCard
                 project={project}
@@ -79,10 +89,9 @@ export function PortfolioGridSection({ projects, onSelectProject }: PortfolioGri
           {/* CTA tile — occupies the trailing grid slot */}
           <motion.div
             className={ctaClass}
-            initial={{ opacity: 0, y: 32 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.55, delay: 0.24, ease: EASE_STANDARD }}
+            initial={false}
+            animate={{ opacity: 1, y: 0 }}
+            transition={reduceMotion ? { duration: 0 } : { duration: 0.4, ease: EASE_STANDARD }}
           >
             {/* Content is centred rather than spread apart: this tile sits in a row
                 whose height is set by a full project card, so `justify-between`

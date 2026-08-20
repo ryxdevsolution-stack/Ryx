@@ -6,6 +6,18 @@ const withBundleAnalyzer = bundleAnalyzer({
 });
 
 const nextConfig: NextConfig = {
+  // Dev and production must not share a build directory.
+  //
+  // `.next` is committed to git (we build locally and the server just pulls and
+  // restarts). That means `next build` runs often — and `next build` wipes `.next`.
+  // If `next dev` is running at the same time, its `.next/static/development`
+  // folder is deleted mid-flight and it throws
+  // `ENOENT ... _buildManifest.js.tmp.*` on every request.
+  //
+  // Sending dev to its own directory makes the two independent: a production
+  // build can never disturb a running dev server, and dev output never pollutes
+  // the artifact we commit.
+  distDir: process.env.NODE_ENV === "development" ? ".next-dev" : ".next",
   // Performance optimizations for Lighthouse 95+
   experimental: {
     optimizePackageImports: ['lucide-react', 'framer-motion', '@radix-ui/react-accordion', '@radix-ui/react-dialog', 'react-scroll-parallax', 'ogl', 'three', '@react-three/fiber', '@react-three/drei'],

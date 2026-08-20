@@ -103,6 +103,14 @@ const FAQ_SCHEMA = {
     },
     {
       "@type": "Question",
+      name: "Has RYX Tech actually shipped an AI product?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes. SuiteZai (suitezai.com) is a live AI document platform built by RYX Tech: an OCR scanner reads uploaded receipts and auto-fills invoice line items, an AI writer drafts descriptions and terms, and documents generate in about thirty seconds across 30+ templates and 50+ currencies. Generation runs client-side in the browser, so customer data is never stored on a server.",
+      },
+    },
+    {
+      "@type": "Question",
       name: "Do you build chatbots for Indian businesses?",
       acceptedAnswer: {
         "@type": "Answer",
