@@ -26,8 +26,6 @@ export interface ProjectCard extends Project {
   updatedAt: string;
 }
 
-const REVALIDATE_SECONDS = 3600;
-
 function buildHeaders(): HeadersInit {
   const headers: Record<string, string> = {
     Accept: "application/vnd.github+json",
@@ -45,7 +43,10 @@ async function fetchRepoIndex(): Promise<Map<string, GitHubRepo>> {
   try {
     const res = await fetch(
       `https://api.github.com/users/${GITHUB_ORG}/repos?per_page=100&type=public`,
-      { headers: buildHeaders(), next: { revalidate: REVALIDATE_SECONDS } }
+      // force-cache, not revalidate: a time-based revalidate would turn the
+      // portfolio page back into ISR, and ISR rewrites the committed .next
+      // artifact on the server. Stats refresh on the next build.
+      { headers: buildHeaders(), cache: "force-cache" }
     );
     if (!res.ok) {
       console.error(`GitHub API error: ${res.status} ${res.statusText}`);
