@@ -53,3 +53,10 @@ next-env.d.ts
 # OS
 .DS_Store
 Thumbs.db
+
+# scratch / debug scripts accidentally written to the repo root
+/vis.js
+/diag.js
+/who.js
+/fresh.js
+/*.debug.js
