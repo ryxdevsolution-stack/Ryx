@@ -60,3 +60,9 @@ Thumbs.db
 /who.js
 /fresh.js
 /*.debug.js
+
+# chat log database (contains visitor messages - never commit)
+data/
+*.db
+*.db-shm
+*.db-wal

@@ -54,9 +54,9 @@
   "app/pricing/pricing-client.tsx -> @/components/ui/beams": {
     "id": 3342,
     "files": [
-      "static/chunks/b536a0f1.9aa5a1c0944dbdce.js",
-      "static/chunks/bd904a5c.9fc98466a7c9fecf.js",
-      "static/chunks/51749ec1.4cd0f403054959f9.js",
+      "static/chunks/b536a0f1.1159f474a9004020.js",
+      "static/chunks/bd904a5c.5acb58620540ab71.js",
+      "static/chunks/51749ec1.0faac06473c92b94.js",
       "static/chunks/6171.db716d11494899bf.js",
       "static/chunks/3342.c0f9a8e42fb373a1.js"
     ]
@@ -122,7 +122,7 @@
   "components/ryx/galaxy.tsx -> ogl": {
     "id": 59568,
     "files": [
-      "static/chunks/9568.02cbcf996057a0bd.js"
+      "static/chunks/9568.3c4202cb7dec5515.js"
     ]
   },
   "components/ryx/sections/footer.tsx -> @/components/ui/splash-cursor": {
@@ -141,7 +141,7 @@
     "id": 59393,
     "files": [
       "static/chunks/3860-ae5e8c89060a8f81.js",
-      "static/chunks/9393-ef02cbb932698333.js"
+      "static/chunks/9393-674b9f9164189167.js"
     ]
   },
   "components/ui/ribbons-wrapper.tsx -> @/components/ui/ribbons": {
@@ -154,7 +154,7 @@
   "components/ui/ribbons.tsx -> ogl": {
     "id": 59568,
     "files": [
-      "static/chunks/9568.02cbcf996057a0bd.js"
+      "static/chunks/9568.3c4202cb7dec5515.js"
     ]
   }
 }

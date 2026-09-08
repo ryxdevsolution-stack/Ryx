@@ -24,6 +24,15 @@ export const RAVEN_EVENTS = {
 export function ChatWidget() {
   const router = useRouter()
   const pathname = usePathname()
+
+  // Groups this conversation in the server-side chat log. Lives for one mount.
+  const sessionIdRef = useRef<string>("")
+  if (!sessionIdRef.current) {
+    sessionIdRef.current =
+      typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+        ? crypto.randomUUID()
+        : `s-${Date.now()}-${Math.random().toString(36).slice(2)}`
+  }
   const [isOpen, setIsOpen] = useState(false)
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -100,6 +109,7 @@ export function ChatWidget() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          sessionId: sessionIdRef.current,
           messages: updatedMessages.map((m) => ({
             role: m.role,
             content: m.content,
@@ -163,6 +173,7 @@ export function ChatWidget() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          sessionId: sessionIdRef.current,
           messages: updatedMessages.map((m) => ({
             role: m.role,
             content: m.content,

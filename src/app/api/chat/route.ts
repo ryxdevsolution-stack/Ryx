@@ -2,6 +2,10 @@ import { NextRequest, NextResponse } from "next/server"
 import OpenAI from "openai"
 import nodemailer from "nodemailer"
 
+import { AllowedModel, CHAT_LIMITS, isSafeNavPath, resolveChatModel } from "@/lib/chat/config"
+import { getChatDb } from "@/lib/chat/db"
+import { validateChatRequest } from "@/lib/chat/validation"
+
 const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST,
   port: Number(process.env.SMTP_PORT) || 587,
@@ -230,10 +234,14 @@ async function sendRavenEmail(args: { name: string; email: string; projectType?:
   })
 }
 
+let openaiClient: OpenAI | null = null
+
+/** Lazily created once per process rather than per request. */
 function getOpenAI() {
-  return new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY || "",
-  })
+  if (!openaiClient) {
+    openaiClient = new OpenAI({ apiKey: process.env.OPENAI_API_KEY || "" })
+  }
+  return openaiClient
 }
 
 const SYSTEM_PROMPT = `You are RAVEN — RYX's intelligent AI assistant. You are sharp, confident, and deeply knowledgeable about everything RYX offers.
@@ -327,30 +335,94 @@ const tools: OpenAI.Chat.ChatCompletionTool[] = [
   },
 ]
 
+/** Real client IP, as forwarded by nginx. */
+function getClientIp(req: NextRequest): string | null {
+  const forwarded = req.headers.get("x-forwarded-for")
+  if (forwarded) return forwarded.split(",")[0].trim() || null
+  return req.headers.get("x-real-ip")
+}
+
 export async function POST(req: NextRequest) {
+  const db = getChatDb()
+  const ip = getClientIp(req)
+  const userAgent = req.headers.get("user-agent")
+  const createdAt = new Date().toISOString()
+
+  // Resolve the model before anything else. A bad OPENAI_CHAT_MODEL must fail
+  // closed rather than fall through to an expensive default.
+  let model: AllowedModel
   try {
-    const { messages } = await req.json()
+    model = resolveChatModel(process.env.OPENAI_CHAT_MODEL)
+  } catch {
+    db.logChat({
+      sessionId: "config", ip, userAgent,
+      userMessage: "[config] OPENAI_CHAT_MODEL is not on the allowlist",
+      assistantMessage: null, model: "unresolved",
+      inputTokens: null, outputTokens: null, toolCalled: null,
+      status: "error", createdAt,
+    })
+    return NextResponse.json(
+      { error: "RAVEN is temporarily offline. Please try again later." },
+      { status: 503 }
+    )
+  }
 
-    if (!messages || !Array.isArray(messages) || messages.length === 0) {
-      return NextResponse.json(
-        { error: "Messages are required" },
-        { status: 400 }
-      )
-    }
+  // Reject oversized bodies before buffering/parsing them.
+  const declaredLength = Number(req.headers.get("content-length") ?? 0)
+  if (declaredLength > CHAT_LIMITS.MAX_BODY_BYTES) {
+    return NextResponse.json({ error: "Request body is too large" }, { status: 413 })
+  }
 
-    const trimmedMessages = messages.slice(-20)
+  let body: unknown
+  try {
+    body = await req.json()
+  } catch {
+    return NextResponse.json({ error: "Invalid request body" }, { status: 400 })
+  }
 
+  // Rejected requests are never forwarded to OpenAI, so abuse costs nothing.
+  const validated = validateChatRequest(body)
+  if (!validated.ok) {
+    db.logChat({
+      sessionId: "invalid", ip, userAgent,
+      userMessage: `[rejected] ${validated.error}`,
+      assistantMessage: null, model,
+      inputTokens: null, outputTokens: null, toolCalled: null,
+      status: "rejected", createdAt,
+    })
+    return NextResponse.json({ error: validated.error }, { status: 400 })
+  }
+
+  const sessionId = validated.sessionId ?? "anon"
+  // Already capped at CHAT_LIMITS.MAX_MESSAGES by validation.
+  const trimmedMessages = validated.messages
+  const userMessage =
+    [...trimmedMessages].reverse().find((m) => m.role === "user")?.content ?? ""
+
+  const record = (
+    assistantMessage: string | null,
+    status: "ok" | "error",
+    toolCalled: string | null = null,
+    inputTokens: number | null = null,
+    outputTokens: number | null = null
+  ) =>
+    db.logChat({
+      sessionId, ip, userAgent, userMessage, assistantMessage,
+      model, inputTokens, outputTokens, toolCalled, status, createdAt,
+    })
+
+  try {
     const response = await getOpenAI().chat.completions.create({
-      model: "gpt-4o-mini",
-      messages: [
-        { role: "system", content: SYSTEM_PROMPT },
-        ...trimmedMessages,
-      ],
+      model,
+      messages: [{ role: "system", content: SYSTEM_PROMPT }, ...trimmedMessages],
       tools,
       tool_choice: "auto",
-      max_tokens: 400,
+      max_tokens: CHAT_LIMITS.MAX_OUTPUT_TOKENS,
       temperature: 0.7,
     })
+
+    let inputTokens = response.usage?.prompt_tokens ?? null
+    let outputTokens = response.usage?.completion_tokens ?? null
 
     const choice = response.choices[0]
     const message = choice?.message
@@ -361,11 +433,14 @@ export async function POST(req: NextRequest) {
       const args = JSON.parse(toolCall.function.arguments)
 
       if (toolCall.function.name === "collect_contact") {
-        // Send email to team + client
+        // Send email to team + client. The failure is remembered rather than
+        // logged here, so one exchange always produces exactly one log row.
+        let emailError: string | null = null
         try {
           await sendRavenEmail(args)
         } catch (emailErr) {
-          console.error("RAVEN email send failed:", emailErr)
+          const raw = emailErr instanceof Error ? emailErr.message : "unknown"
+          emailError = raw.slice(0, CHAT_LIMITS.MAX_ERROR_DETAIL_CHARS)
         }
 
         // Build a summary message for the user
@@ -378,7 +453,7 @@ export async function POST(req: NextRequest) {
 
         // Get a follow-up response from the model
         const followUp = await getOpenAI().chat.completions.create({
-          model: "gpt-4o-mini",
+          model,
           messages: [
             { role: "system", content: SYSTEM_PROMPT },
             ...trimmedMessages,
@@ -389,11 +464,21 @@ export async function POST(req: NextRequest) {
               content: `Contact form pre-filled with: Name: ${args.name}, Email: ${args.email}, Message: ${parts.join(" | ")}`,
             },
           ],
-          max_tokens: 200,
+          max_tokens: CHAT_LIMITS.MAX_FOLLOWUP_OUTPUT_TOKENS,
           temperature: 0.7,
         })
 
+        inputTokens = (inputTokens ?? 0) + (followUp.usage?.prompt_tokens ?? 0)
+        outputTokens = (outputTokens ?? 0) + (followUp.usage?.completion_tokens ?? 0)
+
         const reply = followUp.choices[0]?.message?.content || contactMessage
+        record(
+          emailError ? `[email failed] ${emailError} | ${reply}` : reply,
+          emailError ? "error" : "ok",
+          "collect_contact",
+          inputTokens,
+          outputTokens
+        )
 
         return NextResponse.json({
           message: reply,
@@ -409,9 +494,17 @@ export async function POST(req: NextRequest) {
       }
 
       if (toolCall.function.name === "navigate_to_page") {
+        if (!isSafeNavPath(args.path)) {
+          const refusal = "I couldn't open that page. Try /services or /contact."
+          record(refusal, "error", "navigate_to_page", inputTokens, outputTokens)
+          return NextResponse.json({ message: refusal })
+        }
+
         const navMessage = args.reason
           ? `Taking you to the ${args.path} page — ${args.reason}`
           : `Let me take you there.`
+
+        record(navMessage, "ok", "navigate_to_page", inputTokens, outputTokens)
 
         return NextResponse.json({
           message: navMessage,
@@ -424,10 +517,12 @@ export async function POST(req: NextRequest) {
     }
 
     const reply = message?.content || "I didn't catch that. Could you rephrase?"
+    record(reply, "ok", null, inputTokens, outputTokens)
 
     return NextResponse.json({ message: reply })
   } catch (error: unknown) {
     const errMsg = error instanceof Error ? error.message : "Unknown error"
+    record(`[error] ${errMsg.slice(0, CHAT_LIMITS.MAX_ERROR_DETAIL_CHARS)}`, "error")
 
     if (errMsg.includes("Incorrect API key") || errMsg.includes("401")) {
       return NextResponse.json(
@@ -443,7 +538,6 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    console.error("RAVEN API error:", errMsg)
     return NextResponse.json(
       { error: "Something went wrong. Please try again." },
       { status: 500 }
