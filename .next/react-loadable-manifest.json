@@ -11,7 +11,7 @@
     "id": 52377,
     "files": [
       "static/chunks/2377-eece0b385d5f9072.js",
-      "static/chunks/2881.5714511904e2eb55.js"
+      "static/chunks/2589.018f0e5bf0601405.js"
     ]
   },
   "app/contact/contact-client.tsx -> @/components/ryx/sections/footer": {
@@ -102,14 +102,14 @@
     "id": 52377,
     "files": [
       "static/chunks/2377-eece0b385d5f9072.js",
-      "static/chunks/2881.5714511904e2eb55.js"
+      "static/chunks/2881.44a9d6acb6b5c40e.js"
     ]
   },
   "app/terms/terms-client.tsx -> @/components/ryx/sections/footer": {
     "id": 52377,
     "files": [
       "static/chunks/2377-eece0b385d5f9072.js",
-      "static/chunks/2881.5714511904e2eb55.js"
+      "static/chunks/2881.44a9d6acb6b5c40e.js"
     ]
   },
   "components/ryx/blog-beam-hero-wrapper.tsx -> ./blog-beam-hero": {

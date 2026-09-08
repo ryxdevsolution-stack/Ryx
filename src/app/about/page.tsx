@@ -7,7 +7,7 @@ import { SITE_CONFIG } from "@/lib/site-config";
 export const metadata: Metadata = {
   title: "About RYX Tech — Custom Software Team in Coimbatore",
   description:
-    "A three-person custom software studio founded in Coimbatore in 2025. Meet the founders and the products we have shipped — Valoryx and Acadrix.",
+    "A custom software studio founded in Coimbatore in 2025. Meet the team and the products we have shipped — Valoryx and Acadrix.",
   keywords: [
     "ryx tech",
     "ryx tech coimbatore",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://ryxtech.in/about" },
   openGraph: {
     title: "About Us — Software Team in Coimbatore",
-    description: "Meet the 3-person founding team behind RYX Tech. Building production-grade custom software from Coimbatore since 2025.",
+    description: "Meet the team behind RYX Tech. Building production-grade custom software from Coimbatore since 2025.",
     url: "https://ryxtech.in/about",
     type: "website",
     siteName: "RYX Tech",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "About Us — Software Team in Coimbatore",
-    description: "Meet the 3-person founding team behind RYX Tech. Building production-grade custom software from Coimbatore since 2025.",
+    description: "Meet the team behind RYX Tech. Building production-grade custom software from Coimbatore since 2025.",
     images: ["/og-image.jpg"],
   },
 };
@@ -62,12 +62,12 @@ const ABOUT_FAQ = [
   {
     question: "Who is RYX Tech?",
     answer:
-      "RYX Tech is a custom software development company founded in 2025 in Coimbatore, Tamil Nadu, India. It is run by three people: Sowmiya (Founder and CEO), Ramesh (Co-Founder and Lead Developer), and Logesh (Co-Founder and Lead Developer). The company builds bespoke ERP, billing, web and automation software for Indian businesses.",
+      "RYX Tech is a custom software development company founded in 2025 in Coimbatore, Tamil Nadu, India. It is led by Sowmiya (Founder and CEO). The company builds bespoke ERP, billing, web and automation software for Indian businesses.",
   },
   {
     question: "How big is RYX Tech?",
     answer:
-      "Three people. That is deliberate — clients talk directly to the developers writing their code rather than through an account manager, and there is no agency overhead priced into the quote.",
+      "A small, focused studio. That is deliberate — clients talk directly to the developers writing their code rather than through an account manager, and there is no agency overhead priced into the quote.",
   },
   {
     question: "Where is RYX Tech located?",
@@ -91,7 +91,7 @@ export default function AboutPage() {
           path: "/about",
           title: "About RYX Tech — Custom Software Team in Coimbatore, India",
           description:
-            "A three-person custom software development studio founded in Coimbatore in 2025.",
+            "A custom software development studio founded in Coimbatore in 2025.",
           about: "RYX Tech",
           aboutDescription:
             "Custom software development company based in Coimbatore, Tamil Nadu, India.",

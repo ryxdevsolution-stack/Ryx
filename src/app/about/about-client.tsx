@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic"
 import { motion } from "framer-motion"
-import { Target, Heart, Rocket, Users, MessageSquare, Shield, Zap } from "lucide-react"
+import { Target, Heart, Rocket, Users, MessageSquare, Shield, Zap, ArrowUpRight } from "lucide-react"
 import { Navbar } from "@/components/ryx/navbar"
 import { SectionLabel } from "@/components/ryx/section-label"
 import { ScriptText } from "@/components/ryx/script-text"
@@ -19,6 +19,8 @@ const Footer = dynamic(
   () => import("@/components/ryx/sections/footer").then((m) => ({ default: m.Footer })),
   { loading: () => <div className="min-h-[40vh] bg-ig-dark" /> }
 )
+
+const isSoloTeam = SITE_CONFIG.team.length === 1
 
 const VALUES = [
   {
@@ -192,22 +194,66 @@ export default function AboutClient() {
               Meet the <ScriptText>Team</ScriptText>
             </motion.h2>
 
-            <div className="grid sm:grid-cols-3 gap-6">
-              {SITE_CONFIG.team.map((member, i) => (
-                <motion.div
-                  key={member.name}
-                  className="ig-card-dark p-6"
-                  {...fadeUpCard(i)}
-                >
-                  <div className="w-16 h-16 rounded-full bg-ig-white-10 flex items-center justify-center text-2xl font-bold text-white mb-5 select-none">
-                    {member.name.charAt(0)}
-                  </div>
-                  <h3 className="text-lg font-semibold text-white">{member.name}</h3>
-                  <p className="text-xs text-ig-green mt-0.5 mb-3">{member.role}</p>
-                  <p className="text-sm text-ig-text-light-muted leading-relaxed">{member.bio}</p>
-                </motion.div>
-              ))}
-            </div>
+            {isSoloTeam ? (
+              /* Full-width founder band — no card chrome. Bio is capped at
+                 max-w-2xl so the measure stays inside the readable 60-75
+                 character range on wide screens. */
+              SITE_CONFIG.team.map((member) => {
+                const portfolio = "portfolio" in member ? member.portfolio : null
+                return (
+                  <motion.div
+                    key={member.name}
+                    className="border-t border-ig-white-10 pt-10 sm:pt-12"
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={VIEWPORT}
+                    transition={{ duration: 0.6, ease: EASE_STANDARD }}
+                  >
+                    <div className="flex flex-col sm:flex-row sm:items-start gap-8 sm:gap-12">
+                      <div className="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-full bg-ig-white-10 flex items-center justify-center text-3xl sm:text-4xl font-bold text-white select-none">
+                        {member.name.charAt(0)}
+                      </div>
+
+                      <div className="flex-1 min-w-0">
+                        <h3 className="text-2xl sm:text-3xl font-semibold text-white">
+                          {member.name}
+                        </h3>
+                        <p className="text-sm text-ig-green mt-1.5">{member.role}</p>
+                        <p className="mt-5 text-base text-ig-text-light-muted leading-relaxed max-w-2xl">
+                          {member.bio}
+                        </p>
+
+                        {portfolio && (
+                          <a
+                            href={portfolio}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`View ${member.name}'s portfolio (opens in a new tab)`}
+                            className="mt-6 inline-flex items-center gap-2 min-h-[44px] py-2 text-sm font-medium text-ig-green hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ig-green rounded"
+                          >
+                            View Portfolio
+                            <ArrowUpRight size={16} aria-hidden="true" />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </motion.div>
+                )
+              })
+            ) : (
+              <div className="grid sm:grid-cols-3 gap-6">
+                {SITE_CONFIG.team.map((member, i) => (
+                  <motion.div key={member.name} className="ig-card-dark p-6" {...fadeUpCard(i)}>
+                    <div className="w-16 h-16 rounded-full bg-ig-white-10 flex items-center justify-center text-2xl font-bold text-white mb-5 select-none">
+                      {member.name.charAt(0)}
+                    </div>
+                    <h3 className="text-lg font-semibold text-white">{member.name}</h3>
+                    <p className="text-xs text-ig-green mt-0.5 mb-3">{member.role}</p>
+                    <p className="text-sm text-ig-text-light-muted leading-relaxed">{member.bio}</p>
+                  </motion.div>
+                ))}
+              </div>
+            )}
           </div>
         </section>
 

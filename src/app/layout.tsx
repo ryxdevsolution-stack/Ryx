@@ -229,7 +229,7 @@ export default function RootLayout({
       "legalName": "RYX Tech",
       "alternateName": ["RYX", "RYX Technologies", "Ryx Tech Coimbatore"],
       "description": "RYX Tech is a custom software development company founded in 2025 and based in Coimbatore, Tamil Nadu, India. It builds bespoke ERP systems, GST billing software, web applications, and business process automation for Indian small and medium businesses.",
-      "disambiguatingDescription": "A three-person custom software development studio founded in 2025 in Coimbatore, Tamil Nadu, India, known for the Valoryx offline-first GST billing product.",
+      "disambiguatingDescription": "A custom software development studio founded in 2025 in Coimbatore, Tamil Nadu, India, known for the Valoryx offline-first GST billing product.",
       "foundingDate": "2025",
       "foundingLocation": {
         "@type": "Place",

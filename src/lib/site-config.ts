@@ -38,24 +38,13 @@ export const SITE_CONFIG = {
       role: "Founder & CEO",
       image: "/images/team-1.jpg",
       bio: "Leads client relationships, product strategy, and business growth. Drives every project from discovery to delivery.",
-    },
-    {
-      name: "Ramesh",
-      role: "Co-Founder & Lead Developer",
-      image: "/images/team-2.jpg",
-      bio: "Full-stack developer and co-founder. Builds scalable backends and frontend interfaces across all projects.",
-    },
-    {
-      name: "Logesh",
-      role: "Co-Founder & Lead Developer",
-      image: "/images/team-3.jpg",
-      bio: "Architected Valoryx's offline-sync system and BigTeam's backend. Leads technical delivery and project management across all builds.",
+      portfolio: "https://sowmiya-portfolio-psi.vercel.app/",
     },
   ],
   stats: [
     { value: "4", label: "Projects Delivered" },
     { value: "4", label: "Industries Served" },
-    { value: "3", label: "Core Team Members" },
+    { value: "7", label: "Platforms Shipped" },
     { value: "2025", label: "Founded" },
   ],
   technologies: [
