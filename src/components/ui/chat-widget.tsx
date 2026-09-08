@@ -255,7 +255,7 @@ export function ChatWidget() {
                   <h3 className="text-sm font-bold text-white tracking-wide">RAVEN</h3>
                   <div className="flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" />
-                    <p className="text-[11px] text-gray-400">Online • GPT-4o-mini</p>
+                    <p className="text-[11px] text-gray-400">Online</p>
                   </div>
                 </div>
               </div>

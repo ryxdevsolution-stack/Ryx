@@ -4,28 +4,66 @@ import { mkdtempSync, rmSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 
-import { ALLOWED_MODELS, DEFAULT_CHAT_MODEL, CHAT_LIMITS, CHAT_RETENTION_DAYS, isSafeNavPath, resolveChatModel } from "./config"
+import {
+  CHAT_LIMITS, CHAT_PROVIDERS, CHAT_RETENTION_DAYS,
+  allowedModelsFor, defaultModelFor, isSafeNavPath,
+  resolveChatModel, resolveChatProvider,
+} from "./config"
 import { validateChatRequest } from "./validation"
 import { createChatDb } from "./db"
 
-describe("config: model allowlist", () => {
-  test("falls back to the cheap default when env is unset", () => {
-    assert.equal(resolveChatModel(undefined), DEFAULT_CHAT_MODEL)
-    assert.equal(resolveChatModel(""), DEFAULT_CHAT_MODEL)
+describe("config: provider selection", () => {
+  test("defaults to openai when unset", () => {
+    assert.equal(resolveChatProvider(undefined), "openai")
+    assert.equal(resolveChatProvider(""), "openai")
   })
 
-  test("accepts every allowlisted model", () => {
-    for (const m of ALLOWED_MODELS) assert.equal(resolveChatModel(m), m)
-  })
-
-  test("rejects expensive models even if explicitly configured", () => {
-    for (const m of ["gpt-6-astra", "gpt-5.6-luna", "gpt-5.6-sol", "gpt-4o", "gpt-image-2", "gpt-5"]) {
-      assert.throws(() => resolveChatModel(m), /not allowed/i, `${m} should be rejected`)
+  test("accepts every configured provider, case-insensitively", () => {
+    for (const name of Object.keys(CHAT_PROVIDERS)) {
+      assert.equal(resolveChatProvider(name), name)
+      assert.equal(resolveChatProvider(name.toUpperCase()), name)
     }
   })
 
-  test("default model is itself allowlisted", () => {
-    assert.ok((ALLOWED_MODELS as readonly string[]).includes(DEFAULT_CHAT_MODEL))
+  test("rejects an unknown provider rather than falling back", () => {
+    for (const p of ["anthropic", "openai2", "ollama"]) {
+      assert.throws(() => resolveChatProvider(p), /not a supported provider/i)
+    }
+  })
+
+  test("every provider's default model is on its own allowlist", () => {
+    for (const name of Object.keys(CHAT_PROVIDERS) as Array<keyof typeof CHAT_PROVIDERS>) {
+      assert.ok(allowedModelsFor(name).includes(defaultModelFor(name)))
+    }
+  })
+})
+
+describe("config: model allowlist", () => {
+  test("falls back to the provider's cheap default when unset", () => {
+    assert.equal(resolveChatModel(undefined, "openai"), "gpt-4o-mini")
+    assert.equal(resolveChatModel("", "groq"), defaultModelFor("groq"))
+  })
+
+  test("accepts every allowlisted model for its own provider", () => {
+    for (const name of Object.keys(CHAT_PROVIDERS) as Array<keyof typeof CHAT_PROVIDERS>) {
+      for (const m of allowedModelsFor(name)) assert.equal(resolveChatModel(m, name), m)
+    }
+  })
+
+  test("rejects expensive OpenAI models", () => {
+    for (const m of ["gpt-6-astra", "gpt-5.6-luna", "gpt-4o", "gpt-image-2", "gpt-5", "gpt-5-nano"]) {
+      assert.throws(() => resolveChatModel(m, "openai"), /not allowed/i, `${m} must be rejected`)
+    }
+  })
+
+  test("rejects a model belonging to a different provider", () => {
+    assert.throws(() => resolveChatModel("gpt-4o-mini", "groq"), /not allowed/i)
+    assert.throws(() => resolveChatModel("openai/gpt-oss-20b", "openai"), /not allowed/i)
+  })
+
+  test("only allowlists Groq models with documented tool-calling support", () => {
+    // RAVEN depends on collect_contact / navigate_to_page function calls.
+    for (const m of allowedModelsFor("groq")) assert.match(m, /^openai\/gpt-oss-/)
   })
 })
 
@@ -109,7 +147,7 @@ describe("validation: images and oversized payloads", () => {
 describe("db: logging, retention, queries", () => {
   const withDb = (fn: (db: ReturnType<typeof createChatDb>) => void) => {
     const dir = mkdtempSync(join(tmpdir(), "ryx-chat-"))
-    const db = createChatDb(join(dir, "test.db"))
+    const db = createChatDb(join(dir, "test.jsonl"))
     try { fn(db) } finally { db.close(); rmSync(dir, { recursive: true, force: true }) }
   }
 

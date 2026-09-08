@@ -1,32 +1,35 @@
 #!/usr/bin/env node
 /**
- * Read-only ops view over the RAVEN chat log.
+ * Read-only ops view over the RAVEN chat log (JSONL).
  *
- * Deliberately plain CommonJS: this must run on the server under a
- * production-only `npm install`, with no TypeScript toolchain. It mirrors the
- * read queries in src/lib/chat/db.ts — keep the two in sync.
+ * Deliberately plain CommonJS with zero dependencies: deployment is
+ * `git pull` + `pm2 restart`, so this must run with nothing installed.
  *
  * Usage:
  *   npm run chat-logs -- recent [n]        most recent exchanges (default 20)
- *   npm run chat-logs -- search <term> [n] full-text search over questions/answers
+ *   npm run chat-logs -- search <term> [n] search questions and answers
  *   npm run chat-logs -- session <id>      one full conversation, in order
  *   npm run chat-logs -- stats             totals, tokens, date range
- *   npm run chat-logs -- purge [days]      delete logs older than N days (default 30)
+ *   npm run chat-logs -- purge [days]      delete entries older than N days
  */
-const path = require("node:path")
 const fs = require("node:fs")
+const path = require("node:path")
 
-const DB_PATH = path.resolve(process.env.CHAT_DB_PATH || "data/chat.db")
+const LOG_PATH = path.resolve(process.env.CHAT_LOG_PATH || "data/chat-logs.jsonl")
 const RETENTION_DAYS = Number(process.env.CHAT_RETENTION_DAYS) || 30
 
-function openDb() {
-  if (!fs.existsSync(DB_PATH)) {
-    console.error(`No chat database at ${DB_PATH}`)
+function readRows() {
+  if (!fs.existsSync(LOG_PATH)) {
+    console.error(`No chat log at ${LOG_PATH}`)
     console.error("It is created on the first chat message. Nothing logged yet.")
     process.exit(1)
   }
-  const Database = require("better-sqlite3")
-  return new Database(DB_PATH, { readonly: process.argv[2] !== "purge" })
+  const rows = []
+  for (const line of fs.readFileSync(LOG_PATH, "utf8").split("\n")) {
+    if (!line.trim()) continue
+    try { rows.push(JSON.parse(line)) } catch { /* skip corrupt line */ }
+  }
+  return rows
 }
 
 const trunc = (s, n) => {
@@ -38,10 +41,10 @@ const trunc = (s, n) => {
 function printRows(rows) {
   if (rows.length === 0) return console.log("No matching chats.")
   for (const r of rows) {
-    const when = r.created_at.replace("T", " ").slice(0, 19)
-    const flag = r.status === "ok" ? "" : `  [${r.status.toUpperCase()}]`
+    const when = String(r.created_at).replace("T", " ").slice(0, 19)
+    const flag = r.status === "ok" ? "" : `  [${String(r.status).toUpperCase()}]`
     const tool = r.tool_called ? `  <${r.tool_called}>` : ""
-    console.log(`\n\x1b[90m${when} UTC  ${r.ip || "-"}  ${r.model}  #${r.session_id.slice(0, 8)}${flag}${tool}\x1b[0m`)
+    console.log(`\n\x1b[90m${when} UTC  ${r.ip || "-"}  ${r.model}  #${String(r.session_id).slice(0, 8)}${flag}${tool}\x1b[0m`)
     console.log(`  \x1b[36mQ:\x1b[0m ${trunc(r.user_message, 300)}`)
     if (r.assistant_message) console.log(`  \x1b[32mA:\x1b[0m ${trunc(r.assistant_message, 300)}`)
   }
@@ -49,74 +52,71 @@ function printRows(rows) {
 }
 
 const [, , cmd = "recent", ...rest] = process.argv
-const db = openDb()
 
-try {
-  switch (cmd) {
-    case "recent": {
-      const limit = Number(rest[0]) || 20
-      printRows(db.prepare("SELECT * FROM chat_logs ORDER BY id DESC LIMIT ?").all(limit))
-      break
-    }
-    case "search": {
-      const term = rest[0]
-      if (!term) { console.error("Usage: npm run chat-logs -- search <term> [n]"); process.exit(1) }
-      const limit = Number(rest[1]) || 50
-      printRows(
-        db.prepare(
-          `SELECT * FROM chat_logs
-            WHERE user_message LIKE ? OR assistant_message LIKE ?
-            ORDER BY id DESC LIMIT ?`
-        ).all(`%${term}%`, `%${term}%`, limit)
-      )
-      break
-    }
-    case "session": {
-      const id = rest[0]
-      if (!id) { console.error("Usage: npm run chat-logs -- session <id>"); process.exit(1) }
-      printRows(db.prepare("SELECT * FROM chat_logs WHERE session_id LIKE ? ORDER BY id ASC").all(`${id}%`))
-      break
-    }
-    case "stats": {
-      const s = db.prepare(
-        `SELECT COUNT(*) total,
-                COUNT(DISTINCT session_id) sessions,
-                COALESCE(SUM(input_tokens),0) inTok,
-                COALESCE(SUM(output_tokens),0) outTok,
-                SUM(CASE WHEN status='rejected' THEN 1 ELSE 0 END) rejected,
-                SUM(CASE WHEN status='error' THEN 1 ELSE 0 END) errors,
-                MIN(created_at) first, MAX(created_at) last
-           FROM chat_logs`
-      ).get()
-      console.log(`\nRAVEN chat log  (${DB_PATH})\n`)
-      console.log(`  exchanges     ${s.total}`)
-      console.log(`  conversations ${s.sessions}`)
-      console.log(`  input tokens  ${s.inTok.toLocaleString()}`)
-      console.log(`  output tokens ${s.outTok.toLocaleString()}`)
-      console.log(`  rejected      ${s.rejected || 0}   (blocked before reaching OpenAI)`)
-      console.log(`  errors        ${s.errors || 0}`)
-      console.log(`  range         ${s.first || "-"}  ..  ${s.last || "-"}`)
-      const top = db.prepare(
-        "SELECT ip, COUNT(*) n FROM chat_logs WHERE ip IS NOT NULL GROUP BY ip ORDER BY n DESC LIMIT 5"
-      ).all()
-      if (top.length) {
-        console.log(`\n  busiest IPs`)
-        for (const t of top) console.log(`    ${String(t.n).padStart(5)}  ${t.ip}`)
-      }
-      console.log()
-      break
-    }
-    case "purge": {
-      const days = Number(rest[0]) || RETENTION_DAYS
-      const cutoff = new Date(Date.now() - days * 86400000).toISOString()
-      const { changes } = db.prepare("DELETE FROM chat_logs WHERE created_at < ?").run(cutoff)
-      console.log(`Deleted ${changes} row(s) older than ${days} days.`)
-      break
-    }
-    default:
-      console.error(`Unknown command "${cmd}". Try: recent | search | session | stats | purge`)
-      process.exit(1)
+switch (cmd) {
+  case "recent":
+    printRows(readRows().slice(-(Number(rest[0]) || 20)).reverse())
+    break
+
+  case "search": {
+    const term = (rest[0] || "").toLowerCase()
+    if (!term) { console.error("Usage: npm run chat-logs -- search <term> [n]"); process.exit(1) }
+    const limit = Number(rest[1]) || 50
+    printRows(
+      readRows()
+        .filter((r) =>
+          String(r.user_message || "").toLowerCase().includes(term) ||
+          String(r.assistant_message || "").toLowerCase().includes(term))
+        .slice(-limit)
+        .reverse()
+    )
+    break
   }
-} finally {
-  db.close()
+
+  case "session": {
+    const id = rest[0]
+    if (!id) { console.error("Usage: npm run chat-logs -- session <id>"); process.exit(1) }
+    printRows(readRows().filter((r) => String(r.session_id).startsWith(id)))
+    break
+  }
+
+  case "stats": {
+    const rows = readRows()
+    const sum = (f) => rows.reduce((n, r) => n + (r[f] || 0), 0)
+    const count = (s) => rows.filter((r) => r.status === s).length
+    const dates = rows.map((r) => r.created_at).sort()
+    console.log(`\nRAVEN chat log  (${LOG_PATH})\n`)
+    console.log(`  exchanges     ${rows.length}`)
+    console.log(`  conversations ${new Set(rows.map((r) => r.session_id)).size}`)
+    console.log(`  input tokens  ${sum("input_tokens").toLocaleString()}`)
+    console.log(`  output tokens ${sum("output_tokens").toLocaleString()}`)
+    console.log(`  rejected      ${count("rejected")}   (blocked before reaching OpenAI)`)
+    console.log(`  errors        ${count("error")}`)
+    console.log(`  range         ${dates[0] || "-"}  ..  ${dates[dates.length - 1] || "-"}`)
+    const byIp = {}
+    for (const r of rows) if (r.ip) byIp[r.ip] = (byIp[r.ip] || 0) + 1
+    const top = Object.entries(byIp).sort((a, b) => b[1] - a[1]).slice(0, 5)
+    if (top.length) {
+      console.log(`\n  busiest IPs`)
+      for (const [ip, n] of top) console.log(`    ${String(n).padStart(5)}  ${ip}`)
+    }
+    console.log()
+    break
+  }
+
+  case "purge": {
+    const days = Number(rest[0]) || RETENTION_DAYS
+    const rows = readRows()
+    const cutoff = new Date(Date.now() - days * 86400000).toISOString()
+    const keep = rows.filter((r) => r.created_at >= cutoff)
+    const tmp = `${LOG_PATH}.tmp`
+    fs.writeFileSync(tmp, keep.map((r) => JSON.stringify(r)).join("\n") + (keep.length ? "\n" : ""), "utf8")
+    fs.renameSync(tmp, LOG_PATH)
+    console.log(`Deleted ${rows.length - keep.length} entry(ies) older than ${days} days.`)
+    break
+  }
+
+  default:
+    console.error(`Unknown command "${cmd}". Try: recent | search | session | stats | purge`)
+    process.exit(1)
 }

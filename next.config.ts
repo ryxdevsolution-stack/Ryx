@@ -18,9 +18,6 @@ const nextConfig: NextConfig = {
   // build can never disturb a running dev server, and dev output never pollutes
   // the artifact we commit.
   distDir: process.env.NODE_ENV === "development" ? ".next-dev" : ".next",
-  // better-sqlite3 is a native (.node) addon — Next must require it at runtime
-  // instead of trying to bundle it into the server chunk.
-  serverExternalPackages: ["better-sqlite3"],
   // Performance optimizations for Lighthouse 95+
   experimental: {
     optimizePackageImports: ['lucide-react', 'framer-motion', '@radix-ui/react-accordion', '@radix-ui/react-dialog', 'react-scroll-parallax', 'ogl', 'three', '@react-three/fiber', '@react-three/drei'],
