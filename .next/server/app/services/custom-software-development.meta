@@ -3,5 +3,13 @@
     "x-nextjs-stale-time": "300",
     "x-nextjs-prerender": "1",
     "x-next-cache-tags": "_N_T_/layout,_N_T_/services/layout,_N_T_/services/custom-software-development/layout,_N_T_/services/custom-software-development/page,_N_T_/services/custom-software-development"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/11aec24c874883a80c5a67792d502015fa45bacb4670310c2a387b1304ebf146/$/services/custom-software-development",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/services/custom-software-development/page"
+    },
+    "isFallback": false
   }
 }

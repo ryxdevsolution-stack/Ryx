@@ -1,1 +1,1 @@
-self.__NEXT_FONT_MANIFEST='{"pages":{},"app":{"/home/development1/Desktop/Ryx/src/app/layout":["static/media/22a5144ee8d83bca-s.p.woff2","static/media/de8ac6a17324322e-s.p.woff2"]},"appUsingSizeAdjust":true,"pagesUsingSizeAdjust":false}';
+self.__NEXT_FONT_MANIFEST='{"pages":{},"app":{"/home/development1/Desktop/Ryx/src/app/layout":["static/media/de8ac6a17324322e-s.p.woff2","static/media/22a5144ee8d83bca-s.p.woff2"]},"appUsingSizeAdjust":true,"pagesUsingSizeAdjust":false}';

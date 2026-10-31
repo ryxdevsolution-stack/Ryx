@@ -3,5 +3,13 @@
     "x-nextjs-stale-time": "300",
     "x-nextjs-prerender": "1",
     "x-next-cache-tags": "_N_T_/layout,_N_T_/services/layout,_N_T_/services/ai-development/layout,_N_T_/services/ai-development/page,_N_T_/services/ai-development"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/326c7c72780d842753fb2164c6205cd6ea12be51496b9dee31772465f93b2f45/$/services/ai-development",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/services/ai-development/page"
+    },
+    "isFallback": false
   }
 }

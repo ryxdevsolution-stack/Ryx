@@ -1,50 +1,6 @@
 {
   "version": 3,
   "middleware": {},
-  "functions": {
-    "/api/og/route": {
-      "files": [
-        "server/server-reference-manifest.js",
-        "server/app/api/og/route_client-reference-manifest.js",
-        "server/middleware-build-manifest.js",
-        "server/middleware-react-loadable-manifest.js",
-        "server/next-font-manifest.js",
-        "server/interception-route-rewrite-manifest.js",
-        "server/edge-runtime-webpack.js",
-        "server/app/api/og/route.js"
-      ],
-      "name": "app/api/og/route",
-      "page": "/api/og/route",
-      "matchers": [
-        {
-          "regexp": "^/api/og$",
-          "originalSource": "/api/og"
-        }
-      ],
-      "wasm": [
-        {
-          "name": "wasm_77d9faebf7af9e421806970ce10a58e9d83116d7",
-          "filePath": "server/edge-chunks/wasm_77d9faebf7af9e421806970ce10a58e9d83116d7.wasm"
-        },
-        {
-          "name": "wasm_ef4866ecae192fd87727067cf2c0c0cf9fb8b020",
-          "filePath": "server/edge-chunks/wasm_ef4866ecae192fd87727067cf2c0c0cf9fb8b020.wasm"
-        }
-      ],
-      "assets": [
-        {
-          "name": "noto-sans-v27-latin-regular.5dda3fca77107598.ttf",
-          "filePath": "server/edge-chunks/asset_noto-sans-v27-latin-regular.5dda3fca77107598.ttf"
-        }
-      ],
-      "env": {
-        "__NEXT_BUILD_ID": "corEbPQNNvtsMdPxIlbvI",
-        "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY": "PzRJDYQa/ge/lx4gw1e2sjy41No+vfL2RpToP1+UJnk=",
-        "__NEXT_PREVIEW_MODE_ID": "9642e9d5eb8d2d75c7488274919d93ec",
-        "__NEXT_PREVIEW_MODE_SIGNING_KEY": "66b799db76c4bfb95b44b8eb8826e01c67f8dc540572168ef7eaded7d739d241",
-        "__NEXT_PREVIEW_MODE_ENCRYPTION_KEY": "d5368740f7ce9bfe7c3691375c1e75ef34d11ef1a4543919e0d6807c9614fbfb"
-      }
-    }
-  },
+  "functions": {},
   "sortedMiddleware": []
 }

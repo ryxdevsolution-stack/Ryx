@@ -3,5 +3,13 @@
     "x-nextjs-stale-time": "300",
     "x-nextjs-prerender": "1",
     "x-next-cache-tags": "_N_T_/layout,_N_T_/services/layout,_N_T_/services/gst-billing-software/layout,_N_T_/services/gst-billing-software/page,_N_T_/services/gst-billing-software"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/315a8f3038ef52d66ff2eedfde356146b4a301cc2090491de851ae6432b8a74d/$/services/gst-billing-software",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/services/gst-billing-software/page"
+    },
+    "isFallback": false
   }
 }

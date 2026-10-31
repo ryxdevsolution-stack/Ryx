@@ -3,5 +3,13 @@
     "x-nextjs-stale-time": "300",
     "x-nextjs-prerender": "1",
     "x-next-cache-tags": "_N_T_/layout,_N_T_/services/layout,_N_T_/services/web-design-coimbatore/layout,_N_T_/services/web-design-coimbatore/page,_N_T_/services/web-design-coimbatore"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/daca551d5037bbd68805bb7e32cdc1bc0f2ce203863c88b151d6f7261622f60f/$/services/web-design-coimbatore",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/services/web-design-coimbatore/page"
+    },
+    "isFallback": false
   }
 }

@@ -1,12 +1,14 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { NextRequest } from "next/server";
 
-export const runtime = "edge";
-
-// Module-level promise — fetched once per warm isolate, reused across all requests
-const geistFontPromise: Promise<ArrayBuffer> = fetch(
-  "https://fonts.gstatic.com/s/geist/v1/gyByhwUxId8gMEwcGFWNOITddY4.woff"
-).then((res) => res.arrayBuffer());
+// Bundled with the repo rather than fetched from a CDN: the previous
+// fonts.gstatic.com URL started returning a 404 HTML page, which broke every
+// OG image. Read once per process and reused across requests.
+const geistFontPromise = readFile(
+  join(process.cwd(), "src/app/api/og/Geist-SemiBold.ttf")
+);
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
