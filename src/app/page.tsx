@@ -48,13 +48,6 @@ const WhyUsSection = dynamic(
     })),
   { loading: () => <div className="min-h-[60vh]" /> }
 );
-const TestimonialsSection = dynamic(
-  () =>
-    import("@/components/ryx/sections/testimonials").then((m) => ({
-      default: m.TestimonialsSection,
-    })),
-  { loading: () => <div className="min-h-[60vh] bg-ig-dark" /> }
-);
 const ScrollMarqueeSection = dynamic(
   () =>
     import("@/components/ryx/sections/scroll-marquee").then((m) => ({
@@ -161,9 +154,6 @@ export default function Home() {
             </a>
           </div>
         </section>
-
-        {/* Dark — Client testimonials: avatar carousel */}
-        <TestimonialsSection />
 
         {/* Dark — Infinite scrolling marquee: technologies & clients */}
         <ScrollMarqueeSection />

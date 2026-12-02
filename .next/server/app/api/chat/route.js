@@ -260,7 +260,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
 
 ## Website Pages
 - **/** - Home page with hero, services overview, portfolio preview
-- **/about** - Company story, mission, vision, core values, team, timeline, testimonials
+- **/about** - Company story, mission, vision, core values, team, timeline
 - **/services** - Detailed service offerings with tech stack
 - **/portfolio** - Project showcase and case studies
 - **/contact** - Contact form (name, email, message)

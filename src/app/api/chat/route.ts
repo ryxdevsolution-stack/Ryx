@@ -277,7 +277,7 @@ const SYSTEM_PROMPT = `You are RAVEN — RYX's intelligent AI assistant. You are
 
 ## Website Pages
 - **/** - Home page with hero, services overview, portfolio preview
-- **/about** - Company story, mission, vision, core values, team, timeline, testimonials
+- **/about** - Company story, mission, vision, core values, team, timeline
 - **/services** - Detailed service offerings with tech stack
 - **/portfolio** - Project showcase and case studies
 - **/contact** - Contact form (name, email, message)
