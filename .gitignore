@@ -66,3 +66,6 @@ data/
 *.db
 *.db-shm
 *.db-wal
+
+# sales outreach data (clinic contacts, drafts) - never commit
+outreach/

@@ -12,6 +12,7 @@ export const SITE_CONFIG = {
     city: "Coimbatore",
     state: "Tamil Nadu",
     country: "India",
+    timezone: "Asia/Kolkata",
     location: "Coimbatore, India",
     founded: "2025",
     tagline: "Build & Scale",
