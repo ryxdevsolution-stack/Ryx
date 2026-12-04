@@ -3,7 +3,10 @@ export const SITE_CONFIG = {
     name: "RYX Tech",
     shortName: "RYX",
     siteUrl: "https://ryxtech.in",
-    email: "ryxtechie@gmail.com",
+    // Public address shown on pages and in schema. Leads are delivered to
+    // salesEmail (overridable with SALES_EMAIL). Change emails here only.
+    email: "contact@ryxtech.in",
+    salesEmail: "sales@ryxtech.in",
     // Canonical contact number. NAP consistency matters for local SEO and for the
     // answers AI engines give — never hardcode a number anywhere else, import this.
     phone: "+919003523067",

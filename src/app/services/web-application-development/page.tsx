@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Navbar } from "@/components/ryx/navbar";
 import { Footer } from "@/components/ryx/sections/footer";
 import { BreadcrumbSchema } from "@/components/seo/breadcrumb-schema";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Web App Development — React, Python, PostgreSQL",
@@ -52,7 +53,7 @@ const SERVICE_SCHEMA = {
     contactPoint: {
       "@type": "ContactPoint",
       telephone: "+91-9003523067",
-      email: "ryxtechie@gmail.com",
+      email: SITE_CONFIG.company.email,
       contactType: "customer service",
     },
   },
@@ -495,10 +496,10 @@ export default function WebApplicationDevelopmentPage() {
             <p className="text-white/30 text-sm mt-6">
               Or email us at{" "}
               <a
-                href="mailto:ryxtechie@gmail.com"
+                href={`mailto:${SITE_CONFIG.company.email}`}
                 className="text-white/50 hover:text-white transition-colors"
               >
-                ryxtechie@gmail.com
+                {SITE_CONFIG.company.email}
               </a>
             </p>
           </div>

@@ -4,6 +4,7 @@ import { getProjects } from "@/lib/github";
 import { BreadcrumbSchema } from "@/components/seo/breadcrumb-schema";
 import { JsonLd, ORG_REF, faqSchema, webPageSchema } from "@/components/seo/json-ld";
 import { PROJECTS } from "@/lib/projects";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Portfolio — Our Projects & Products",
@@ -86,7 +87,7 @@ const PORTFOLIO_FAQ = [
   {
     question: "Can I see a demo of RYX Tech's software?",
     answer:
-      "Yes. Valoryx, Acadrix and SuiteZai are publicly accessible at valoryx.ryxtech.in, acadrix.ryxtech.in and suitezai.com. For platforms still in deployment, contact RYX Tech at ryxtechie@gmail.com or WhatsApp +91 90035 23067 to arrange a live walkthrough.",
+      `Yes. Valoryx, Acadrix and SuiteZai are publicly accessible at valoryx.ryxtech.in, acadrix.ryxtech.in and suitezai.com. For platforms still in deployment, contact RYX Tech at ${SITE_CONFIG.company.email} or WhatsApp +91 90035 23067 to arrange a live walkthrough.`,
   },
 ];
 

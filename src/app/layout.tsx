@@ -17,6 +17,7 @@ const ScrollProgress = dynamic(
 
 import { RibbonsWrapper } from "@/components/ui/ribbons-wrapper";
 import "./globals.css";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 const geist = Geist({
   subsets: ["latin"],
@@ -182,7 +183,7 @@ export default function RootLayout({
           "@type": "ContactPoint",
           "contactType": "Customer Service",
           "telephone": "+91-9003523067",
-          "email": "ryxtechie@gmail.com",
+          "email": SITE_CONFIG.company.email,
           "availableLanguage": ["English", "Tamil"],
           "areaServed": ["IN", "Worldwide"],
         },
@@ -267,7 +268,7 @@ export default function RootLayout({
         "@type": "ContactPoint",
         "contactType": "customer support",
         "telephone": "+91-9003523067",
-        "email": "ryxtechie@gmail.com",
+        "email": SITE_CONFIG.company.email,
         "availableLanguage": ["English", "Tamil"],
       },
     },

@@ -72,7 +72,7 @@ const ABOUT_FAQ = [
   {
     question: "Where is RYX Tech located?",
     answer:
-      "Coimbatore, Tamil Nadu, India. Work is delivered remotely to clients across India and internationally. Contact: ryxtechie@gmail.com or WhatsApp +91 90035 23067.",
+      `Coimbatore, Tamil Nadu, India. Work is delivered remotely to clients across India and internationally. Contact: ${SITE_CONFIG.company.email} or WhatsApp +91 90035 23067.`,
   },
   {
     question: "What has RYX Tech built?",

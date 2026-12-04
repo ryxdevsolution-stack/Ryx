@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Navbar } from "@/components/ryx/navbar";
 import { Footer } from "@/components/ryx/sections/footer";
 import { BreadcrumbSchema } from "@/components/seo/breadcrumb-schema";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "GST Billing Software India — Valoryx, Offline-First",
@@ -64,7 +65,7 @@ const PRODUCT_SCHEMA = {
     contactPoint: {
       "@type": "ContactPoint",
       telephone: "+91-9003523067",
-      email: "ryxtechie@gmail.com",
+      email: SITE_CONFIG.company.email,
     },
   },
   url: "https://ryxtech.in/services/gst-billing-software",
@@ -112,7 +113,7 @@ const FAQ_SCHEMA = {
       name: "How much does Valoryx cost?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Valoryx pricing depends on the number of users and branches. Contact us on WhatsApp at +91-9003523067 or email ryxtechie@gmail.com for a demo and pricing tailored to your business size.",
+        text: `Valoryx pricing depends on the number of users and branches. Contact us on WhatsApp at +91-9003523067 or email ${SITE_CONFIG.company.email} for a demo and pricing tailored to your business size.`,
       },
     },
   ],
@@ -454,10 +455,10 @@ export default function GstBillingSoftwarePage() {
             <p className="text-white/30 text-sm mt-6">
               Or email us at{" "}
               <a
-                href="mailto:ryxtechie@gmail.com"
+                href={`mailto:${SITE_CONFIG.company.email}`}
                 className="text-white/50 hover:text-white transition-colors"
               >
-                ryxtechie@gmail.com
+                {SITE_CONFIG.company.email}
               </a>
             </p>
           </div>

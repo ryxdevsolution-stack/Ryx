@@ -1,15 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
-import nodemailer from "nodemailer"
-
-const transporter = nodemailer.createTransport({
-  host: process.env.SMTP_HOST,
-  port: Number(process.env.SMTP_PORT) || 587,
-  secure: false,
-  auth: {
-    user: process.env.SMTP_USER,
-    pass: process.env.SMTP_PASSWORD,
-  },
-})
+import { leadRecipient, mailSender, mailTransporter } from "@/lib/mail"
+import { SITE_CONFIG } from "@/lib/site-config"
 
 function escapeHtml(str: string) {
   return str
@@ -221,8 +212,8 @@ export async function POST(req: NextRequest) {
       <div style="border-top:1px solid #f3f4f6;padding-top:20px;">
         <p style="margin:0 0 8px;font-size:14px;color:#374151;"><strong>Need to reach us sooner?</strong></p>
         <p style="margin:0;font-size:14px;color:#6b7280;line-height:1.8;">
-          Email: <a href="mailto:ryxtechie@gmail.com" style="color:#7c3aed;text-decoration:none;">ryxtechie@gmail.com</a><br>
-          Phone: <a href="tel:+919003523067" style="color:#7c3aed;text-decoration:none;">+91 86672 58008</a><br>
+          Email: <a href="mailto:${SITE_CONFIG.company.email}" style="color:#7c3aed;text-decoration:none;">${SITE_CONFIG.company.email}</a><br>
+          Phone: <a href="tel:${SITE_CONFIG.company.phone}" style="color:#7c3aed;text-decoration:none;">${SITE_CONFIG.company.phoneDisplay}</a><br>
           Hours: Mon–Sat, 9am–6pm IST
         </p>
       </div>
@@ -231,24 +222,24 @@ export async function POST(req: NextRequest) {
     <!-- Footer -->
     <div style="text-align:center;padding:24px 0 0;">
       <p style="margin:0 0 4px;font-size:13px;color:#6b7280;font-weight:600;">RYX — Building Digital Products That Matter</p>
-      <p style="margin:0;font-size:11px;color:#9ca3af;">You received this because you submitted an inquiry at ryx.dev</p>
+      <p style="margin:0;font-size:11px;color:#9ca3af;">You received this because you submitted an inquiry at ryxtech.in</p>
     </div>
   </div>
 </body>
 </html>`
 
     // Send email to RYX team
-    await transporter.sendMail({
-      from: `"RYX Website" <${process.env.SMTP_USER}>`,
-      to: process.env.SMTP_USER,
+    await mailTransporter.sendMail({
+      from: `"RYX Website" <${mailSender}>`,
+      to: leadRecipient,
       replyTo: email,
       subject: `🔔 New Project Inquiry from ${name}${company ? ` — ${company}` : ""}${service ? ` [${service}]` : ""}`,
       html: teamEmail,
     })
 
     // Send confirmation to the client
-    await transporter.sendMail({
-      from: `"RYX Team" <${process.env.SMTP_USER}>`,
+    await mailTransporter.sendMail({
+      from: `"RYX Team" <${mailSender}>`,
       to: email,
       subject: `We received your inquiry, ${name} — RYX`,
       html: clientEmail,

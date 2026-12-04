@@ -10,7 +10,8 @@
     "og": "node scripts/render-og.js",
     "analyze": "ANALYZE=true node node_modules/next/dist/bin/next build",
     "chat-logs": "node scripts/chat-logs.js",
-    "test": "tsx --test src/lib/chat/*.test.ts"
+    "test": "tsx --test src/lib/chat/*.test.ts",
+    "check-smtp": "node scripts/check-smtp.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.1",

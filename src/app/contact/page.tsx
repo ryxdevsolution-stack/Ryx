@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import ContactClient from "./contact-client";
 import { BreadcrumbSchema } from "@/components/seo/breadcrumb-schema";
 import { JsonLd, contactPageSchema, faqSchema } from "@/components/seo/json-ld";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Contact RYX Tech — Custom Software Enquiries",
   description:
-    "Talk to RYX Tech about a custom software project. WhatsApp +91 90035 23067 or email ryxtechie@gmail.com. We reply within 24 hours.",
+    `Talk to RYX Tech about a custom software project. WhatsApp +91 90035 23067 or email ${SITE_CONFIG.company.email}. We reply within 24 hours.`,
   keywords: [
     "contact ryx tech",
     "custom software development enquiry india",
@@ -35,7 +36,7 @@ const CONTACT_FAQ = [
   {
     question: "How do I contact RYX Tech?",
     answer:
-      "WhatsApp +91 90035 23067 or email ryxtechie@gmail.com. There is also a contact form on this page. Enquiries are answered within 24 hours, and you speak to a developer rather than a sales team.",
+      `WhatsApp +91 90035 23067 or email ${SITE_CONFIG.company.email}. There is also a contact form on this page. Enquiries are answered within 24 hours, and you speak to a developer rather than a sales team.`,
   },
   {
     question: "How quickly does RYX Tech respond?",
