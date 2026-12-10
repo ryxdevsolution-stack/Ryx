@@ -25,6 +25,7 @@ export const SITE_CONFIG = {
     { label: "About us", href: "/about" },
     { label: "Services", href: "/services" },
     { label: "Portfolio", href: "/portfolio" },
+    { label: "Case studies", href: "/case-studies" },
     { label: "Pricing", href: "/pricing" },
     { label: "Blog", href: "/blog" },
     { label: "Contact", href: "/contact" },
