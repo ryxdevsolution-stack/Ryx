@@ -83,6 +83,18 @@
       "namedRegex": "^/blog(?:/)?$"
     },
     {
+      "page": "/case-studies",
+      "regex": "^/case\\-studies(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/case\\-studies(?:/)?$"
+    },
+    {
+      "page": "/clinics",
+      "regex": "^/clinics(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/clinics(?:/)?$"
+    },
+    {
       "page": "/contact",
       "regex": "^/contact(?:/)?$",
       "routeKeys": {},

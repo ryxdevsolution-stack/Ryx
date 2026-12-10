@@ -1,0 +1,104 @@
+# Deploy ryxtech.in to the VPS on every push to main.
+#
+# The built site (.next) is committed, so the server never builds: it only
+# pulls and restarts pm2. This workflow therefore refuses to deploy a push that
+# changes source files without also changing the build (.next/BUILD_ID).
+#
+# Required repository secrets (Settings -> Secrets and variables -> Actions):
+#   DEPLOY_HOST         server IP or hostname
+#   DEPLOY_USER         SSH user on the server
+#   DEPLOY_SSH_KEY      private key of a deploy-only key pair (ed25519)
+#   DEPLOY_KNOWN_HOSTS  output of: ssh-keyscan -t ed25519 <host>
+# Optional secret:
+#   DEPLOY_PORT         SSH port (default 22)
+
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+env:
+  APP_DIR: /var/www/Ryx
+  PM2_APP: ryx
+  SITE_URL: https://ryxtech.in
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Make sure the committed build is fresh
+        if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          changed=$(git diff --name-only "$BEFORE" "$AFTER")
+          if echo "$changed" | grep -qE '^(src/|public/|next\.config|package\.json|tailwind\.config)' \
+             && ! echo "$changed" | grep -qx '.next/BUILD_ID'; then
+            echo "::error::Source changed but .next was not rebuilt. Run 'npm run build', commit .next, and push again."
+            exit 1
+          fi
+
+      - name: Set up SSH
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Pull and restart on the server
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          USER: ${{ secrets.DEPLOY_USER }}
+          PORT: ${{ secrets.DEPLOY_PORT || '22' }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -p "$PORT" -o StrictHostKeyChecking=yes -o BatchMode=yes \
+            "$USER@$HOST" "APP_DIR='$APP_DIR' PM2_APP='$PM2_APP' bash -s" <<'REMOTE'
+          set -euo pipefail
+          cd "$APP_DIR"
+          if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
+            echo "Server has local changes to tracked files; refusing to pull:"
+            git status --short --untracked-files=no
+            exit 1
+          fi
+          git pull --ff-only
+          pm2 restart "$PM2_APP" --update-env
+          for i in $(seq 1 20); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3000/ || true)
+            [ "$code" = "200" ] && { echo "App is up (HTTP 200)"; exit 0; }
+            sleep 3
+          done
+          echo "App did not answer 200 on port 3000 after restart"
+          pm2 logs "$PM2_APP" --lines 40 --nostream || true
+          exit 1
+          REMOTE
+
+      - name: Check the live site
+        run: |
+          for path in / /case-studies; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE_URL$path")
+            echo "$path -> $code"
+            [ "$code" = "200" ] || exit 1
+          done
+
+      - name: Remove SSH key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
