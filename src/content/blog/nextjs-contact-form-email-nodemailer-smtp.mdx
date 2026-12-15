@@ -1,0 +1,273 @@
+---
+title: 'Send Email From a Next.js Contact Form With Nodemailer and SMTP (and the Bugs We Hit in Production)'
+seoTitle: 'Next.js Contact Form Email With Nodemailer and SMTP'
+excerpt: A working App Router route that emails you every new lead and sends the visitor a reply, plus five production bugs that a localhost test will never show you.
+summary: To send email from a Next.js App Router contact form, create a POST route handler that validates the body, then calls Nodemailer's sendMail through one shared SMTP transporter whose credentials come only from environment variables. Use port 465 with secure set to true, or port 587 with secure set to false. Send From the same mailbox you log in with, put the visitor's address in replyTo, and keep the route on the Node.js runtime.
+date: '2026-12-15'
+readTime: 9 min read
+category: Web Dev
+author: RYX Tech
+topics:
+- Next.js App Router
+- Nodemailer
+- SMTP
+- Route handlers
+- Environment variables
+- Contact forms
+faqs:
+- q: Can I send email from a Next.js app without a paid email API?
+  a: Yes. Nodemailer can log in to the SMTP server of the mailbox you already have from your domain host or Google Workspace. That costs nothing extra. A paid API only becomes worth it at high volume or when you need delivery analytics.
+- q: Should I use port 465 or 587 for SMTP in Nodemailer?
+  a: Either works. Port 465 uses TLS from the first byte, so set secure to true. Port 587 starts in plain text and upgrades with STARTTLS, so set secure to false. Most timeouts and "wrong version number" errors come from pairing the port with the wrong secure value.
+- q: Why does my contact form email work locally but fail on the server?
+  a: Usually because the server reads different environment variables. Next.js loads .env.local ahead of .env, so an old value left in .env.local silently overrides the new one. Check every .env file on the server for the same key before you debug anything else.
+- q: Why do my contact form emails get rejected or land in spam?
+  a: The most common cause is setting From to the visitor's email address. Your SMTP server only lets you send as the mailbox you logged in with. Send From your own address and put the visitor's address in replyTo, so pressing Reply still reaches them.
+- q: Does Nodemailer work on the Edge runtime in Next.js?
+  a: No. Nodemailer needs Node.js sockets, which the Edge runtime does not have. Route handlers run on Node.js by default, so leave the runtime setting alone.
+---
+
+Every business website needs a contact form, and every contact form needs to send an email somewhere. This is the setup we run on our own site, ryxtech.in. It is a Next.js App Router route that emails us each new lead, sends the visitor an automatic reply, and uses nothing but the mailbox we already pay for with our domain.
+
+The code is short. The interesting part is the five bugs we hit after it worked perfectly on localhost, so those get a section of their own.
+
+**What you need:** a Next.js 13.4+ project using the App Router, Node.js 18 or newer, and the SMTP details of any mailbox (host, port, username, password). Your domain host's email, Google Workspace and Zoho Mail all work.
+
+## 1. Install Nodemailer
+
+```bash
+npm install nodemailer
+npm install --save-dev @types/nodemailer
+```
+
+## 2. Keep the credentials in environment variables
+
+Create `.env.local` in the project root. Next.js never sends variables without the `NEXT_PUBLIC_` prefix to the browser, so these stay on the server.
+
+```bash
+SMTP_HOST=smtp.example.com
+SMTP_PORT=465
+SMTP_USER=hello@yourdomain.com
+SMTP_PASSWORD=your-mailbox-password
+SALES_EMAIL=sales@yourdomain.com
+```
+
+Add `.env.local` to `.gitignore` if it is not there already. A mailbox password in a public repository gets found and abused within hours.
+
+## 3. Create one shared transporter
+
+Put the transporter in its own module so every route that sends mail (contact form, chat, newsletter) shares one connection setup and one set of rules.
+
+```ts
+// src/lib/mail.ts
+import nodemailer from "nodemailer";
+
+const DEFAULT_SMTP_PORT = 465;
+// Port 465 speaks TLS from the first byte; 587 starts plain and upgrades (STARTTLS).
+const IMPLICIT_TLS_PORT = 465;
+
+const smtpPort = Number(process.env.SMTP_PORT) || DEFAULT_SMTP_PORT;
+
+export const mailTransporter = nodemailer.createTransport({
+  host: process.env.SMTP_HOST,
+  port: smtpPort,
+  secure: smtpPort === IMPLICIT_TLS_PORT,
+  auth: {
+    user: process.env.SMTP_USER,
+    pass: process.env.SMTP_PASSWORD,
+  },
+});
+
+/** The mailbox that logs in. Providers reject a From address that differs from it. */
+export const mailSender = process.env.SMTP_USER ?? "";
+
+/** Where new-lead notifications go. */
+export const leadRecipient = process.env.SALES_EMAIL ?? mailSender;
+```
+
+Notice that `secure` is calculated from the port instead of being set by hand. That single line prevents the most common Nodemailer error, which bug 1 below covers.
+
+## 4. Write the route handler
+
+The route does four things in order: read the body, reject bad input, send two emails, and answer the browser without leaking server details.
+
+```ts
+// src/app/api/contact/route.ts
+import { NextRequest, NextResponse } from "next/server";
+import { leadRecipient, mailSender, mailTransporter } from "@/lib/mail";
+
+const MAX_MESSAGE_LENGTH = 5000;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export async function POST(req: NextRequest) {
+  let body: Record<string, unknown>;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+  }
+
+  const name = String(body.name ?? "").trim();
+  const email = String(body.email ?? "").trim();
+  const message = String(body.message ?? "").trim();
+
+  if (!name || !email || !message) {
+    return NextResponse.json(
+      { error: "Name, email and message are required." },
+      { status: 400 }
+    );
+  }
+  if (!EMAIL_PATTERN.test(email) || message.length > MAX_MESSAGE_LENGTH) {
+    return NextResponse.json({ error: "Please check your details." }, { status: 400 });
+  }
+
+  try {
+    // 1. Tell the business about the lead. Reply goes straight to the visitor.
+    await mailTransporter.sendMail({
+      from: `"Website" <${mailSender}>`,
+      to: leadRecipient,
+      replyTo: email,
+      subject: `New enquiry from ${name}`,
+      text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+    });
+
+    // 2. Confirm to the visitor that the message arrived.
+    await mailTransporter.sendMail({
+      from: `"Your Company" <${mailSender}>`,
+      to: email,
+      subject: "We got your message",
+      text: `Hi ${name},\n\nThanks for writing in. We will reply within one working day.`,
+    });
+
+    return NextResponse.json({ success: true });
+  } catch (error: unknown) {
+    const reason = error instanceof Error ? error.message : "Unknown error";
+    console.error("Contact email failed:", reason);
+    return NextResponse.json(
+      { error: "Could not send your message. Please try again." },
+      { status: 500 }
+    );
+  }
+}
+```
+
+Two details matter here. The visitor's address goes in `replyTo`, never in `from` (bug 2 below explains why). And the browser only ever sees a generic error, while the real SMTP error goes to the server log. SMTP errors can include your host name and username, and none of that belongs in a browser console.
+
+The email pattern is a cheap sanity check, not real validation. If your project already uses a schema library such as Zod, use it here instead.
+
+## 5. Call it from the form
+
+A small client component is enough. It disables the button while sending so an impatient double-click does not send two leads.
+
+```tsx
+"use client";
+import { useState } from "react";
+
+export function ContactForm() {
+  const [status, setStatus] = useState("idle");
+
+  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setStatus("sending");
+    const form = new FormData(event.currentTarget);
+    const res = await fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(Object.fromEntries(form)),
+    });
+    setStatus(res.ok ? "sent" : "error");
+  }
+
+  return (
+    <form onSubmit={onSubmit}>
+      <input name="name" required placeholder="Name" />
+      <input name="email" type="email" required placeholder="Email" />
+      <textarea name="message" required placeholder="How can we help?" />
+      <button disabled={status === "sending"}>
+        {status === "sending" ? "Sending..." : "Send"}
+      </button>
+      {status === "sent" && <p>Thanks, we will be in touch.</p>}
+      {status === "error" && <p>Something went wrong. Please try again.</p>}
+    </form>
+  );
+}
+```
+
+That is the whole feature. Now the part a tutorial usually skips.
+
+## The 5 bugs we hit in production
+
+### Bug 1: the port and the secure flag did not match
+
+The symptom is a connection that hangs until it times out, or an error mentioning "wrong version number". The cause is pairing port 465 with `secure: false`, or port 587 with `secure: true`. Port 465 expects encryption from the first byte, while 587 starts in plain text and upgrades.
+
+**Fix:** derive `secure` from the port, as the transporter in section 3 does, and the two can never disagree.
+
+### Bug 2: the visitor's address was in From
+
+Setting `from: email` looks natural, because the email is "from" the visitor. Your SMTP server disagrees. It only lets you send as the mailbox you logged in with, so the message is either rejected outright or rewritten, and it is far more likely to land in spam because the visitor's domain never authorised your server to send for it.
+
+**Fix:** send From your own mailbox and put the visitor's address in `replyTo`. Pressing Reply in your inbox still goes straight to them.
+
+### Bug 3: an old .env.local value overrode the new .env
+
+This one cost us the most time. We moved our site's email from one provider to another and updated the SMTP settings in `.env` on the server. Our check script logged in fine, but the live form kept failing with a 535 authentication error from the old provider.
+
+The cause: an old `.env.local` on the server still held the previous provider's `SMTP_*` values. Next.js loads `.env.local` ahead of `.env`, so the old values won. The check script only read `.env`, so it tested settings the app was not actually using.
+
+**Fix:** when the server behaves differently from your test, search every env file for the key before anything else:
+
+```bash
+grep -n "SMTP_" .env*
+```
+
+Keep each secret in exactly one file, and make any check script load the same files in the same order as the app.
+
+### Bug 4: "it works on my machine" was never tested on the server
+
+A form that sends from localhost proves very little. The server may block outbound SMTP ports, use different env files (see bug 3), or sit behind a firewall that only fails in production. We now keep a tiny script that logs in to SMTP and sends nothing:
+
+```js
+// scripts/check-smtp.mjs (run with: node scripts/check-smtp.mjs)
+import nodemailer from "nodemailer";
+
+process.loadEnvFile(".env");
+const port = Number(process.env.SMTP_PORT) || 465;
+
+const transporter = nodemailer.createTransport({
+  host: process.env.SMTP_HOST,
+  port,
+  secure: port === 465,
+  auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASSWORD },
+});
+
+try {
+  await transporter.verify();
+  console.log(`OK: logged in to ${process.env.SMTP_HOST}:${port}`);
+} catch (err) {
+  console.error(`FAILED: ${err.message}`);
+  process.exit(1);
+}
+```
+
+`transporter.verify()` opens the connection and logs in without sending a message, so it is safe to run on a live server after every deploy. (`process.loadEnvFile` needs Node.js 20.12 or newer. Point it at `.env.local` too if that is where your server keeps secrets, which is exactly the lesson of bug 3.)
+
+### Bug 5: the route was moved to the Edge runtime
+
+Nodemailer opens raw TCP sockets, which only exist in the Node.js runtime. If someone adds `export const runtime = "edge"` to the route to make it "faster", every send fails. Route handlers run on Node.js by default, so the fix is simply not to change it.
+
+## Before you ship: a short checklist
+
+- Credentials live only in environment variables, and `.env.local` is in `.gitignore`.
+- `secure` is derived from the port.
+- From is your own mailbox, and the visitor's address is in replyTo.
+- The route validates input and returns a generic error to the browser.
+- Only one env file on the server holds each SMTP key.
+- `check-smtp` passes on the server itself, not just on your laptop.
+- Your domain has SPF and DKIM records for the mail host, so your replies do not land in spam. Your host's email settings page shows the exact records.
+
+## When to move to an email API
+
+SMTP through your existing mailbox is the right choice for a contact form: it is free, and lead volume is low. Consider a transactional email API when you send thousands of emails a day, need bounce and open tracking, or your mailbox provider starts throttling you. Because every route imports the same `mailTransporter`, switching later means changing one file.
+
+If you would rather have someone build or fix this for you, [talk to us](/contact).

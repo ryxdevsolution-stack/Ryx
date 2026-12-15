@@ -25,3 +25,6 @@ marketing/week-*/insights.md, PLAN.md files, marketing/research/deep-analysis-20
 
 ## Output
 Append a dated "Review" section to marketing/week-NN/insights.md (create if missing) and return a 6-line summary.
+
+## Baseline and hits (playbook point 28, 11 Dec 2026)
+For each platform, take the median of the last 20 posts as the baseline. Flag every post at 3× or more as a hit. Recommend reusing that hit's format (hook type and structure) with new content and visuals. If 20–30 posts pass with no hit, recommend changing the idea, not the time or the hashtags.

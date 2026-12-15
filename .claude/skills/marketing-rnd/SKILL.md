@@ -123,10 +123,13 @@ Score the draft, 1 point each. Show the owner only at 9 or more out of 10; other
 9. **Fresh:** a different concept, colour and angle from the last 3 posts (check `week-NN` folders).
 10. **Timely:** tied to this week's hook (deadline, exams, season) when one exists.
 
+Extra gate (playbook point 26, from 11 Dec): watch frame 1 with the sound off. If the problem or result can't be seen, fix the first frame before scoring.
+
 ## 5. Learn from each post
 - 24 h and 7 days after posting, read the post's numbers in Meta Business Suite / Instagram insights (read only): views, reach, average watch time, saves, shares, profile visits, follows.
 - Record them in `marketing/insights.md`: one row per post, with date, format, hook, language, numbers, and one line on what to repeat or drop.
 - Before each new research brief, read `insights.md` and say which past post the new one builds on.
+- Keep a **baseline** per platform: the median of the last 20 posts. Mark any post at 3× or more as a **hit**, and say which hit format the next brief reuses (playbook point 28).
 - Every 4 weeks, compare hook styles and formats (for example Tamil vs English hooks, A vs B vs C reels) and update ORGANIC-STRATEGY.md only after the owner agrees.
 
 ## 6. Hand-off

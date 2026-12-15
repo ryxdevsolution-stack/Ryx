@@ -279,11 +279,35 @@ export default async function BlogPostPage({ params }: PageProps) {
  * Minimal Markdown to HTML converter for our static, author-controlled blog content.
  * Handles: fenced code blocks, inline code, h2-h4, bold, italic, links,
  * tables, unordered lists, ordered lists, hr, and paragraphs.
+ *
+ * Code is pulled out into placeholders first and restored last, HTML-escaped, so the
+ * inline rules (bold, italic, links, paragraphs) never touch it and `<T>` stays literal.
  */
+function escapeHtml(text: string): string {
+  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
 function mdToHtml(md: string): string {
+  const codeBlocks: string[] = [];
+  const inlineCode: string[] = [];
+
+  const html = md
+    .replace(/```[\w-]*\n([\s\S]*?)```/g, (_, code: string) => {
+      codeBlocks.push(`<pre><code>${escapeHtml(code)}</code></pre>`);
+      return `<pre data-block="${codeBlocks.length - 1}"></pre>`;
+    })
+    .replace(/`([^`\n]+)`/g, (_, code: string) => {
+      inlineCode.push(`<code>${escapeHtml(code)}</code>`);
+      return `<code data-inline="${inlineCode.length - 1}"></code>`;
+    });
+
+  return renderBlocks(html)
+    .replace(/<code data-inline="(\d+)"><\/code>/g, (_, i: string) => inlineCode[Number(i)])
+    .replace(/<pre data-block="(\d+)"><\/pre>/g, (_, i: string) => codeBlocks[Number(i)]);
+}
+
+function renderBlocks(md: string): string {
   return md
-    .replace(/```[\w]*\n([\s\S]*?)```/g, "<pre><code>$1</code></pre>")
-    .replace(/`([^`]+)`/g, "<code>$1</code>")
     .replace(/^#### (.+)$/gm, "<h4>$1</h4>")
     .replace(/^### (.+)$/gm, "<h3>$1</h3>")
     .replace(/^## (.+)$/gm, "<h2>$1</h2>")
