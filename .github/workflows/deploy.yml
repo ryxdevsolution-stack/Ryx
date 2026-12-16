@@ -29,6 +29,8 @@ concurrency:
 env:
   APP_DIR: /var/www/Ryx
   PM2_APP: ryx
+  # Port nginx proxies ryxtech.in to. 3000 belongs to the ERP container.
+  APP_PORT: 3002
   SITE_URL: https://ryxtech.in
 
 jobs:
@@ -71,7 +73,7 @@ jobs:
           PORT: ${{ secrets.DEPLOY_PORT || '22' }}
         run: |
           ssh -i ~/.ssh/deploy_key -p "$PORT" -o StrictHostKeyChecking=yes -o BatchMode=yes \
-            "$USER@$HOST" "APP_DIR='$APP_DIR' PM2_APP='$PM2_APP' bash -s" <<'REMOTE'
+            "$USER@$HOST" "APP_DIR='$APP_DIR' PM2_APP='$PM2_APP' APP_PORT='$APP_PORT' bash -s" <<'REMOTE'
           set -euo pipefail
           cd "$APP_DIR"
           if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
@@ -80,13 +82,15 @@ jobs:
             exit 1
           fi
           git pull --ff-only
+          # Runtime page cache survives pulls and would keep serving the old build.
+          rm -rf .next/server/route-cache
           pm2 restart "$PM2_APP" --update-env
           for i in $(seq 1 20); do
-            code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3000/ || true)
+            code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:$APP_PORT/ || true)
             [ "$code" = "200" ] && { echo "App is up (HTTP 200)"; exit 0; }
             sleep 3
           done
-          echo "App did not answer 200 on port 3000 after restart"
+          echo "App did not answer 200 on port $APP_PORT after restart"
           pm2 logs "$PM2_APP" --lines 40 --nostream || true
           exit 1
           REMOTE

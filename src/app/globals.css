@@ -394,6 +394,35 @@
     border: 1px solid rgba(255, 255, 255, 0.2);
   }
 
+  /* Hero entrance. Moves only (no fade): text is visible from the first
+     paint, so Google counts the page as loaded without waiting for JS. */
+  @keyframes hero-rise {
+    from {
+      transform: translateY(40px);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  .hero-rise {
+    animation: hero-rise 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+
+  /* Static star field: the hero background on phones, and on desktop until
+     the WebGL galaxy loads. Six dot layers on three tile sizes, so the
+     pattern does not visibly repeat. */
+  .hero-stars {
+    background-image:
+      radial-gradient(1px 1px at 23px 41px, rgba(255, 255, 255, 0.7), transparent),
+      radial-gradient(1px 1px at 137px 89px, rgba(255, 255, 255, 0.5), transparent),
+      radial-gradient(1.5px 1.5px at 71px 163px, rgba(255, 255, 255, 0.8), transparent),
+      radial-gradient(1px 1px at 199px 17px, rgba(255, 255, 255, 0.4), transparent),
+      radial-gradient(2px 2px at 251px 211px, rgba(255, 255, 255, 0.6), transparent),
+      radial-gradient(1px 1px at 311px 131px, rgba(255, 255, 255, 0.5), transparent);
+    background-size: 340px 240px, 340px 240px, 280px 300px, 280px 300px, 420px 360px, 420px 360px;
+  }
+
   /* Reduce motion */
   @media (prefers-reduced-motion: reduce) {
     *,
@@ -402,6 +431,10 @@
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
+    }
+
+    .hero-rise {
+      animation: none;
     }
   }
 }

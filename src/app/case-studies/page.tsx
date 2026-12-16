@@ -11,12 +11,12 @@ const WHATSAPP_URL = "https://wa.me/919003523067";
 export const metadata: Metadata = {
   title: "Case Studies — Real Client Work by RYX Tech",
   description:
-    "What we built and what changed: GST billing for a Tirupur textile business, and a lead-generation site with a custom CMS for a Coimbatore marketing agency.",
+    "What we built and what changed: a lead-generation site with a custom CMS for a Coimbatore marketing agency.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: "Case Studies — Real Client Work by RYX Tech",
     description:
-      "GST billing for a Tirupur textile business and a custom-CMS site for a Coimbatore marketing agency.",
+      "A custom-CMS site for a Coimbatore marketing agency.",
     url: PAGE_URL,
     siteName: "RYX Tech",
     type: "website",
@@ -46,15 +46,6 @@ const srt = PROJECTS.find((p) => p.slug === "srt-digital");
  * quotes or clients without written proof (see outreach/HANDOFF.md).
  */
 const CASE_STUDIES: readonly CaseStudy[] = [
-  {
-    id: "sri-murugan-textiles",
-    client: "Sri Murugan Textiles",
-    place: "Tirupur, Tamil Nadu",
-    kind: "Billing software",
-    result: "GST invoicing went from about 2 hours a day to under 15 minutes.",
-    problem: "Preparing GST invoices took about two hours of staff time every day.",
-    built: ["GST billing software set up for the way the business invoices"],
-  },
   ...(srt
     ? [
         {

@@ -1,9 +1,10 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { ScriptText } from "../script-text";
 import { PillButton } from "../pill-button";
 import dynamic from "next/dynamic";
+import { useEffect, useState } from "react";
+import { prefersLightEffects } from "@/lib/motion-preference";
 
 const Galaxy = dynamic(() => import("../galaxy"), { ssr: false, loading: () => null });
 
@@ -15,10 +16,21 @@ const SERVICES = [
 ] as const;
 
 export function HeroSection() {
+  // Everyone first gets the CSS star field (server-rendered, no JS). Desktops
+  // then swap in the animated WebGL galaxy; phones keep the static stars.
+  const [showGalaxy, setShowGalaxy] = useState(false);
+  // Keep the CSS stars until the galaxy canvas exists, so there is no blank flash.
+  const [galaxyReady, setGalaxyReady] = useState(false);
+  useEffect(() => {
+    if (!prefersLightEffects()) setShowGalaxy(true);
+  }, []);
+
   return (
     <section className="relative min-h-screen bg-ig-dark overflow-hidden" data-no-ribbon>
-      {/* Galaxy WebGL background */}
-      <Galaxy
+      {/* Galaxy WebGL background (desktop) or CSS stars (phones, first paint) */}
+      {!galaxyReady && <div className="absolute inset-0 hero-stars pointer-events-none" aria-hidden="true" />}
+      {showGalaxy && <Galaxy
+        onReady={() => setGalaxyReady(true)}
         className="absolute inset-0"
         transparent={true}
         mouseRepulsion
@@ -33,7 +45,7 @@ export function HeroSection() {
         autoCenterRepulsion={0}
         starSpeed={0.5}
         speed={1}
-      />
+      />}
 
       {/* Diagonal texture overlay */}
       <div className="absolute inset-0 ig-texture opacity-30 pointer-events-none" />
@@ -42,49 +54,32 @@ export function HeroSection() {
         {/* Main heading */}
         <div className="flex-1 flex flex-col justify-center">
           <h1 className="space-y-0">
-            <motion.span
-              className="block text-[clamp(3rem,12vw,12rem)] font-medium leading-[0.85] tracking-tight text-white"
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
+            <span
+              className="hero-rise block text-[clamp(3rem,12vw,12rem)] font-medium leading-[0.85] tracking-tight text-white"
             >
               Build
-            </motion.span>
-            <motion.span
-              className="block text-[clamp(3rem,12vw,12rem)] font-medium leading-[0.85] tracking-tight"
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.8,
-                delay: 0.15,
-                ease: [0.4, 0, 0.2, 1],
-              }}
+            </span>
+            <span
+              className="hero-rise block text-[clamp(3rem,12vw,12rem)] font-medium leading-[0.85] tracking-tight"
+              style={{ animationDelay: "0.15s" }}
             >
               <ScriptText className="text-white/50">&</ScriptText>
-            </motion.span>
-            <motion.span
-              className="block text-[clamp(3rem,12vw,12rem)] font-medium leading-[0.85] tracking-tight text-white"
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.8,
-                delay: 0.3,
-                ease: [0.4, 0, 0.2, 1],
-              }}
+            </span>
+            <span
+              className="hero-rise block text-[clamp(3rem,12vw,12rem)] font-medium leading-[0.85] tracking-tight text-white"
+              style={{ animationDelay: "0.3s" }}
             >
               Scale
-            </motion.span>
+            </span>
           </h1>
         </div>
 
         {/* Bottom row - description + services */}
         <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-10 lg:gap-16 mt-8">
           {/* Left - tagline */}
-          <motion.div
-            className="max-w-sm space-y-4"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.5 }}
+          <div
+            className="hero-rise max-w-sm space-y-4"
+            style={{ animationDelay: "0.5s" }}
           >
             <p className="text-sm sm:text-base text-white/70 leading-relaxed">
               We turn bold ideas into standout products and scalable software.
@@ -93,14 +88,12 @@ export function HeroSection() {
             <p className="text-xs text-white/40">
               ryxtech.in
             </p>
-          </motion.div>
+          </div>
 
           {/* Right - numbered services + CTA */}
-          <motion.div
-            className="flex flex-col items-start lg:items-end gap-6"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.6 }}
+          <div
+            className="hero-rise flex flex-col items-start lg:items-end gap-6"
+            style={{ animationDelay: "0.6s" }}
           >
             <div className="space-y-3">
               {SERVICES.map((service) => (
@@ -124,7 +117,7 @@ export function HeroSection() {
               variant="dark"
               size="md"
             />
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

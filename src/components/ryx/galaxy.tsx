@@ -188,6 +188,8 @@ interface GalaxyProps {
   autoCenterRepulsion?: number;
   transparent?: boolean;
   className?: string;
+  /** Called once the canvas is on screen with its first frame scheduled. */
+  onReady?: () => void;
 }
 
 export default function Galaxy({
@@ -208,6 +210,7 @@ export default function Galaxy({
   autoCenterRepulsion = 0,
   transparent = true,
   className = '',
+  onReady,
 }: GalaxyProps) {
   const ctnDom = useRef<HTMLDivElement>(null);
   const cleanupRef = useRef<(() => void) | null>(null);
@@ -229,6 +232,8 @@ export default function Galaxy({
   useEffect(() => { disableAnimationRef.current = disableAnimation; }, [disableAnimation]);
   useEffect(() => { starSpeedRef.current = starSpeed; }, [starSpeed]);
   useEffect(() => { speedRef.current = speed; }, [speed]);
+  const onReadyRef = useRef(onReady);
+  useEffect(() => { onReadyRef.current = onReady; }, [onReady]);
 
   useEffect(() => {
     if (!ctnDom.current) return;
@@ -236,6 +241,12 @@ export default function Galaxy({
 
     let isDestroyed = false;
     let animateId: number;
+    // Skip drawing while the hero is scrolled out of view.
+    let isOnScreen = true;
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      isOnScreen = entry.isIntersecting;
+    });
+    visibilityObserver.observe(ctn);
     let idleHandle: number;
 
     type RicWindow = Window & {
@@ -312,7 +323,7 @@ export default function Galaxy({
 
       function update(t: number) {
         animateId = requestAnimationFrame(update);
-        if (document.hidden) return;
+        if (document.hidden || !isOnScreen) return;
 
         if (!disableAnimationRef.current) {
           program.uniforms.uTime.value = t * 0.001;
@@ -335,6 +346,7 @@ export default function Galaxy({
       animateId = requestAnimationFrame(update);
       gl.canvas.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;';
       ctn.appendChild(gl.canvas);
+      onReadyRef.current?.();
 
       function handleMouseMove(e: MouseEvent) {
         const rect = ctn.getBoundingClientRect();
@@ -373,6 +385,7 @@ export default function Galaxy({
 
     return () => {
       isDestroyed = true;
+      visibilityObserver.disconnect();
       cancelAnimationFrame(animateId);
       if (idleHandle != null) cic(idleHandle);
       cleanupRef.current?.();

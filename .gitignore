@@ -19,6 +19,8 @@
 /.next/trace
 /.next/types/
 /.next/diagnostics/
+# Runtime page cache written by `next start`; stale copies outlive deploys, so never commit it.
+/.next/server/route-cache/
 /out/
 
 # production

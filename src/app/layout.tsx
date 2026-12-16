@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
 import localFont from "next/font/local";
 import { ThemeProvider } from "next-themes";
-import { Analytics } from "@vercel/analytics/react";
 import { Toaster } from "sonner";
 import dynamic from "next/dynamic";
 import { ParallaxProvider } from "@/components/ryx/parallax-provider";
@@ -294,6 +293,8 @@ export default function RootLayout({
   return (
     <html lang="en-IN" suppressHydrationWarning>
       <head>
+        {/* GTM is the first third-party request; open its connection early. */}
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
         {/* Safe: hardcoded GTM snippet, no user input involved */}
         {/* Google Tag Manager */}
         <script
@@ -340,7 +341,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <ChatWidgetLoader />
           <Toaster richColors position="top-right" />
         </ThemeProvider>
-        <Analytics />
         <GoogleAnalytics />
       </body>
     </html>

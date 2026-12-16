@@ -16,6 +16,8 @@ interface RibbonsProps {
   effectAmplitude?: number;
   backgroundColor?: [number, number, number, number];
   className?: string;
+  /** Pointer position (client px) to start from, e.g. the move that mounted us. */
+  initialPointer?: { x: number; y: number };
 }
 
 const Ribbons = ({
@@ -32,8 +34,11 @@ const Ribbons = ({
   effectAmplitude = 2,
   backgroundColor = [0, 0, 0, 0],
   className,
+  initialPointer,
 }: RibbonsProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  // Read once at init; changing it later must not rebuild the WebGL scene.
+  const initialPointerRef = useRef(initialPointer);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -174,6 +179,14 @@ const Ribbons = ({
       window.addEventListener('mousemove', updateMouse);
       window.addEventListener('touchstart', updateMouse);
       window.addEventListener('touchmove', updateMouse);
+
+      // Start where the pointer already is, so the ribbon doesn't sweep in
+      // from the screen centre and the no-ribbon zones apply immediately.
+      const start = initialPointerRef.current;
+      if (start) {
+        updateMouse({ clientX: start.x, clientY: start.y });
+        lines.forEach(line => line.points.forEach((p: InstanceType<typeof Vec3>) => p.copy(mouse)));
+      }
 
       let lastTime = performance.now();
       function update() {

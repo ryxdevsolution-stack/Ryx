@@ -134,7 +134,7 @@
   "components/ryx/sections/hero.tsx -> ../galaxy": {
     "id": 68945,
     "files": [
-      "static/chunks/8945.9cb1c5588093ca43.js"
+      "static/chunks/8945.6ad819f0226cffc4.js"
     ]
   },
   "components/ui/chat-widget-loader.tsx -> @/components/ui/chat-widget": {
@@ -148,7 +148,7 @@
     "id": 52345,
     "files": [
       "static/chunks/4909-725bb5626f16c299.js",
-      "static/chunks/2345.505fb17e3aaac81a.js"
+      "static/chunks/2345.7619a6745e2cec21.js"
     ]
   },
   "components/ui/ribbons.tsx -> ogl": {
