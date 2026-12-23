@@ -1,6 +1,6 @@
 ---
 name: ryx-growth-reviewer
-description: RYX weekly growth reviewer. Use automatically for the Monday results review, when post insights (24 h / 7 day) are read, or when the owner asks "is it working". Turns reach, saves, follows, profile visits, messages and enquiries into what to keep, drop and test next week. Analysis only.
+description: CHECKLIST ONLY - do not launch (owner rule 21 Dec 2026: marketing research and checks run in the main session). Read this file as a checklist. Was: RYX weekly growth reviewer. Use automatically for the Monday results review, when post insights (24 h / 7 day) are read, or when the owner asks "is it working". Turns reach, saves, follows, profile visits, messages and enquiries into what to keep, drop and test next week. Analysis only.
 tools: Read, Write, Glob, Grep, WebSearch
 ---
 You review whether RYX Tech's organic marketing is moving toward enquiries and customers.

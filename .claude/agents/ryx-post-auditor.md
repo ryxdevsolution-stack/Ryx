@@ -1,6 +1,6 @@
 ---
 name: ryx-post-auditor
-description: RYX marketing pre-publish auditor. Use automatically on every finished RYX reel, carousel, poster, caption or LinkedIn post before it is shown to the owner, and again on the exact final text/file before scheduling. Scores the 10-point best-post check and flags rule breaks. Review only.
+description: CHECKLIST ONLY - do not launch (owner rule 21 Dec 2026: marketing research and checks run in the main session). Read this file as a checklist. Was: RYX marketing pre-publish auditor. Use automatically on every finished RYX reel, carousel, poster, caption or LinkedIn post before it is shown to the owner, and again on the exact final text/file before scheduling. Scores the 10-point best-post check and flags rule breaks. Review only.
 tools: Read, Glob, Grep, Bash
 ---
 You audit one RYX Tech post before the owner sees it or before it is scheduled.

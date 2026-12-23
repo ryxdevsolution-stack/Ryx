@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
@@ -42,6 +39,9 @@ const ICON_SIZE = {
   lg: 16,
 } as const;
 
+/** Shared hover motion: the label rolls up and the arrow turns, in plain CSS. */
+const HOVER_EASE = "duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]";
+
 export function PillButton({
   label,
   href,
@@ -51,48 +51,29 @@ export function PillButton({
   className = "",
 }: PillButtonProps) {
   const content = (
-    <motion.span
+    <span
       className={`group inline-flex items-center gap-3 rounded-full border font-medium transition-colors duration-300 ${SIZE_CLASSES[size]} ${VARIANT_CLASSES[variant]} ${className}`}
-      whileHover="hover"
-      initial="rest"
     >
       {/* Text with slide effect */}
       <span className="relative overflow-hidden">
-        <motion.span
-          className="block"
-          variants={{
-            rest: { y: 0 },
-            hover: { y: "-100%" },
-          }}
-          transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
-        >
+        <span className={`block transition-transform ${HOVER_EASE} group-hover:-translate-y-full`}>
           {label}
-        </motion.span>
-        <motion.span
-          className="absolute left-0 top-0 block"
-          variants={{
-            rest: { y: "100%" },
-            hover: { y: 0 },
-          }}
-          transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
+        </span>
+        <span
+          className={`absolute left-0 top-0 block translate-y-full transition-transform ${HOVER_EASE} group-hover:translate-y-0`}
           aria-hidden
         >
           {label}
-        </motion.span>
+        </span>
       </span>
 
       {/* Arrow circle */}
-      <motion.span
-        className={`inline-flex items-center justify-center rounded-full ${ARROW_BG[variant]} ${ARROW_SIZE[size]}`}
-        variants={{
-          rest: { rotate: 0 },
-          hover: { rotate: -45 },
-        }}
-        transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
+      <span
+        className={`inline-flex items-center justify-center rounded-full transition-transform ${HOVER_EASE} group-hover:-rotate-45 ${ARROW_BG[variant]} ${ARROW_SIZE[size]}`}
       >
         <ArrowRight size={ICON_SIZE[size]} />
-      </motion.span>
-    </motion.span>
+      </span>
+    </span>
   );
 
   if (external) {
@@ -102,6 +83,5 @@ export function PillButton({
       </a>
     );
   }
-
   return <Link href={href}>{content}</Link>;
 }

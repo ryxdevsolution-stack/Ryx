@@ -157,7 +157,7 @@
 
   /* Pill button with arrow */
   .ig-pill-btn {
-    @apply inline-flex items-center gap-3 rounded-full border border-current/20
+    @apply inline-flex items-center gap-3 rounded-full border border-[color:color-mix(in_srgb,currentColor_20%,transparent)]
            px-5 py-2.5 text-sm font-medium transition-all duration-300
            hover:gap-4;
   }
@@ -436,5 +436,133 @@
     .hero-rise {
       animation: none;
     }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Scroll-driven effects in pure CSS (no JavaScript on load or on scroll).
+   Browsers without scroll timelines simply show everything in place.
+   --------------------------------------------------------------------------- */
+
+/* Reveal: fades and lifts an element as it enters the viewport.
+   --reveal-step (0, 1, 2…) staggers siblings by starting each a little later. */
+@keyframes reveal-up {
+  /* Animates `translate`, not `transform`, so hover lifts (Tailwind
+     hover:-translate-y-*, which set `transform`) still work afterwards. */
+  from {
+    opacity: 0;
+    translate: 0 var(--reveal-distance, 28px);
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+/* Parallax: background layer drifts while its section crosses the screen. */
+@keyframes parallax-drift {
+  from {
+    transform: translateY(var(--px-from, 0%)) scale(var(--px-scale-from, 1));
+  }
+  to {
+    transform: translateY(var(--px-to, 0%)) scale(var(--px-scale-to, 1));
+  }
+}
+
+/* Reading progress bar along the top of the page. */
+@keyframes scroll-progress-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.parallax-layer {
+  position: absolute;
+  inset: calc(-1 * var(--px-pad, 0%)) 0;
+  pointer-events: none;
+}
+
+.scroll-progress {
+  transform: scaleX(0);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--reveal-step, 0) * 6%) entry calc(55% + var(--reveal-step, 0) * 6%);
+    }
+
+    .parallax-layer {
+      animation: parallax-drift linear both;
+      animation-timeline: view();
+    }
+
+    .scroll-progress {
+      animation: scroll-progress-grow linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@supports not (animation-timeline: view()) {
+  .scroll-progress {
+    display: none;
+  }
+}
+
+/* Infinite marquee: the track holds the list twice and slides by half its width. */
+@keyframes marquee-slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track {
+    animation: marquee-slide var(--marquee-duration, 40s) linear infinite;
+  }
+
+  .marquee-reverse {
+    animation-direction: reverse;
+  }
+}
+
+/* Full-screen navigation menu */
+@keyframes menu-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes menu-item-rise {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu-overlay {
+    animation: menu-fade-in 0.15s ease-out both;
+  }
+
+  .menu-item {
+    animation: menu-item-rise 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+    animation-delay: calc(var(--menu-step, 0) * 70ms);
   }
 }

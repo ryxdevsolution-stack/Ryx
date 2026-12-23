@@ -1,30 +1,23 @@
-"use client";
-
-import { motion } from "framer-motion";
-
 interface SectionLabelProps {
   text: string;
   variant?: "dark" | "light";
   className?: string;
 }
 
+const COLOR_CLASSES = {
+  dark: "text-ig-text-light-muted",
+  light: "text-ig-text-muted",
+} as const;
+
 export function SectionLabel({
   text,
   variant = "light",
   className = "",
 }: SectionLabelProps) {
-  const colorClasses = {
-    dark: "text-ig-text-light-muted",
-    light: "text-ig-text-muted",
-  };
-
   return (
-    <motion.div
-      className={`ig-section-label ${colorClasses[variant]} ${className}`}
-      initial={{ opacity: 0, y: 10 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
+    <div
+      className={`reveal ig-section-label ${COLOR_CLASSES[variant]} ${className}`}
+      style={{ "--reveal-distance": "10px" } as React.CSSProperties}
     >
       {/* Green dot + short rule — clean agency style */}
       <span className="flex items-center gap-1.5">
@@ -32,6 +25,6 @@ export function SectionLabel({
         <span className="w-5 h-px bg-current opacity-30 flex-shrink-0" />
       </span>
       <span>{text}</span>
-    </motion.div>
+    </div>
   );
 }

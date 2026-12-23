@@ -7,36 +7,35 @@ description: Research-and-development routine for RYX Tech social posts (Instagr
 
 Research first, then make. Every post starts from a short written research brief, not from memory.
 
-## Automatic agents (run without being asked)
-A project hook (`.claude/hooks/marketing-autopilot.py`) reminds you of this on every marketing message and before opening Meta/Instagram/LinkedIn/Google Business. Run the agent for each stage in the background (Agent tool, `subagent_type` = the agent name); skip only if it already ran for the same piece this session, and tell the owner which ran.
+## How the work is done (owner rule, 21 Dec 2026)
+Everything runs in the main session: research, drafting, checks. **No background agents** (no Agent tool, no ryx-* subagents). The hook `.claude/hooks/marketing-autopilot.py` repeats this on marketing messages and before publishing sites.
 
-| Stage | Agent | Output |
+**Priorities, in order** (owner, 21 Dec):
+1. **Two posts a week**: one Meta reel (FB + IG) and one LinkedIn post. Quality over volume; each opens on a real person, hand or counter.
+2. Everything else only if 1 is done.
+- **Google Business Profile: PARKED** (owner 21 Dec: RYX is freelancing, not a registered company yet, so it cannot be verified). Profile exists unverified; leave it. Texts kept in `channels/listings.md` / `channels/gbp-plan.md` for when the business is registered.
+
+**Results we count:** messages, "DEMO" comments, calls, website clicks and GBP actions. Views are second.
+
+| Stage | Do it yourself with | Output |
 |---|---|---|
-| Before making a new reel / carousel / poster / caption / LinkedIn post (replaces doing §1 by hand) | `ryx-trend-scout` | research brief in `week-NN/research/` |
-| Listings, Google Business Profile, JustDial, IndiaMART, website copy or SEO | `ryx-local-search` | note in `marketing/research/` or DRAFT in `channels/listings.md` |
-| Draft finished, before showing the owner (§4), and again on the exact final file + text before scheduling | `ryx-post-auditor` | score /10, fixes, BLOCKERs |
-| 24 h / 7 day insights, Monday review, "is it working?" (§5) | `ryx-growth-reviewer` | Review section in `week-NN/insights.md` |
+| Research before a post | WebSearch (standard) + curl of official/primary sources | brief in `week-NN/research/` |
+| Google Business Profile, listings, website copy | `copywriting` / `seo-audit` skills inline + Google's own help pages | `channels/` |
+| Draft finished, and again on the exact final file + text before scheduling | the 10-point check in §4, read every word on every image yourself | score shown to the owner |
+| Monday review, "is it working" | read Meta / LinkedIn / GBP numbers in Chrome (read-only) | `week-NN/insights.md` |
 
-Agents only research and review. Posting, scheduling and anything in Chrome stays in the main session, and only after the owner approves the exact content.
+### Skills that may help (run inline with the Skill tool, only when useful; say which ran)
+| Work | Skill |
+|---|---|
+| Reel hook and script | `instagram-agent:ig-reel` |
+| Caption, hashtags | `instagram-agent:ig-caption` |
+| Carousel | `instagram-agent:ig-carousel` |
+| Website, GBP description, service copy | `copywriting`, `seo-audit` |
+| Brand and voice check | `marketing:brand-review` |
 
-### Skills and agents map (installed; use the one that fits each stage, and tell the owner which ran)
-| Work | Skill (Skill tool) | Extra agent (Agent tool) |
-|---|---|---|
-| Reel idea, hook, script | `instagram-agent:ig-reel`, `master-skills:virality`, `instagram-agent:ig-viral` | `Short-Video Editing Coach` (cut, pacing, captions), `Instagram Curator` |
-| Caption, hashtags | `instagram-agent:ig-caption` | — |
-| Carousel | `instagram-agent:ig-carousel` | `Visual Storyteller` |
-| Story | `instagram-agent:ig-story` | — |
-| Turning one post into several | `instagram-agent:ig-repurpose` | — |
-| Week or month plan | `instagram-agent:ig-plan`, `marketing:campaign-plan` | `Social Media Strategist` |
-| Profile (bio, highlights, grid) | `instagram-agent:ig-profile`, `instagram-agent:ig-audit` | — |
-| YouTube Shorts and Tamil how-tos | `youtube-agent:yt-shorts`, `yt-script`, `yt-seo`, `yt-package` | — |
-| LinkedIn | `marketing:draft-content` | `LinkedIn Content Creator` |
-| Website, landing page, service copy | `copywriting`, `seo-audit` | `ryx-local-search`, `SEO Specialist` |
-| Brand and voice check | `marketing:brand-review` | `Brand Guardian` |
-| Results report | `marketing:performance-report` | `ryx-growth-reviewer`, `Analytics Reporter` |
-| Competitors | `marketing:competitive-brief` | `ryx-trend-scout`, `Trend Researcher` |
+The `.claude/agents/ryx-*.md` files stay as written checklists you can read; do not launch them.
 
-Generic skills don't know our rules, so their output still passes BRAND-BRIEF, GROWTH-PLAYBOOK and the `ryx-post-auditor`. Specifically:
+Generic skills don't know our rules, so their output still passes BRAND-BRIEF, GROWTH-PLAYBOOK and your own §4 check. Specifically:
 - never use their advice on ads, boosts, follow/DM automation or invented numbers;
 - keep at most 5 hashtags;
 - use only licence-safe music: Meta's own library or our own.

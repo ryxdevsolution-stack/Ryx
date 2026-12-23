@@ -1,16 +1,13 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { motion } from "framer-motion";
 import { Copy, Check, Mail, Send } from "lucide-react";
 import Image from "next/image";
-import { ParallaxBanner, ParallaxBannerLayer } from "react-scroll-parallax";
+import { ParallaxBanner, ParallaxBannerLayer } from "../css-parallax";
 import { SectionLabel } from "../section-label";
 import { PillButton } from "../pill-button";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { CinematicHeading } from "../cinematic-heading";
-import { makeStaggerParent, FADE_UP_CHILD, SLIDE_LEFT_CHILD, SLIDE_RIGHT_CHILD } from "../motion";
-import { SectionReveal } from "../section-reveal";
 
 const CONNECT_POINTS = [
   "We reply within 24 hours",
@@ -22,8 +19,6 @@ interface FormState { name: string; email: string; message: string; }
 type SubmitStatus = "idle" | "loading" | "success" | "error";
 const VALID_FIELDS = new Set<string>(["name", "email", "message"]);
 
-const headerParent = makeStaggerParent(0.1, 0);
-const splitParent = makeStaggerParent(0.15, 0.2);
 
 export function ContactCTASection() {
   const [form, setForm] = useState<FormState>({ name: "", email: "", message: "" });
@@ -67,14 +62,12 @@ export function ContactCTASection() {
       <ParallaxBannerLayer
         translateY={[-22, 22]}
         scale={[1.08, 1]}
-        shouldAlwaysCompleteAnimation
         className="ig-texture-dark"
       />
 
       {/* Layer 2 — gradient overlay drifts slightly slower */}
       <ParallaxBannerLayer
         translateY={[-8, 8]}
-        shouldAlwaysCompleteAnimation
         className="bg-gradient-to-b from-ig-dark via-ig-dark-card/60 to-ig-dark pointer-events-none"
       />
 
@@ -82,21 +75,21 @@ export function ContactCTASection() {
       <div className="relative z-10 py-20 sm:py-28 lg:py-36 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          <SectionReveal variants={headerParent} amount={0.2}>
-            <motion.div variants={FADE_UP_CHILD} className="mb-6">
+          <div>
+            <div className="reveal mb-6">
               <SectionLabel text="Start the conversation today" variant="dark" />
-            </motion.div>
-            <motion.div variants={FADE_UP_CHILD} className="mb-14 sm:mb-20">
+            </div>
+            <div className="reveal mb-14 sm:mb-20">
               <CinematicHeading className="ig-heading-1 max-w-3xl" variant="dark" delay={0}>
                 Start your Project today
               </CinematicHeading>
-            </motion.div>
-          </SectionReveal>
+            </div>
+          </div>
 
-          <SectionReveal variants={splitParent} className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16" amount={0.1}>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
 
             {/* Left — form slides from left */}
-            <motion.div variants={SLIDE_LEFT_CHILD}>
+            <div className="reveal">
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div>
                   <label htmlFor="cta-name" className="block text-xs text-ig-text-light-muted mb-1.5">Full name *</label>
@@ -140,10 +133,10 @@ export function ContactCTASection() {
                   </button>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
             {/* Right — info slides from right */}
-            <motion.div variants={SLIDE_RIGHT_CHILD} className="space-y-8">
+            <div className="reveal space-y-8">
               <div>
                 <h3 className="ig-heading-4 mb-5">How do we connect?</h3>
                 <ul className="space-y-3">
@@ -166,9 +159,9 @@ export function ContactCTASection() {
                 <span className="ml-auto w-2 h-2 rounded-full bg-ig-green" />
               </div>
               <PillButton label="Book a discovery call" href="/contact" variant="dark" size="md" />
-            </motion.div>
+            </div>
 
-          </SectionReveal>
+          </div>
         </div>
       </div>
     </ParallaxBanner>

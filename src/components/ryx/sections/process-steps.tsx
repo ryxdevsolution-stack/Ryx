@@ -1,12 +1,8 @@
-"use client";
-
-import { motion } from "framer-motion";
+import type { CSSProperties } from "react";
 import { Search, Layers, Rocket } from "lucide-react";
-import { ParallaxBanner, ParallaxBannerLayer } from "react-scroll-parallax";
+import { ParallaxBanner, ParallaxBannerLayer } from "../css-parallax";
 import { SectionLabel } from "../section-label";
 import { CinematicHeading } from "../cinematic-heading";
-import { SectionReveal } from "../section-reveal";
-import { makeStaggerParent, FADE_UP_CHILD, SLIDE_UP_CHILD } from "../motion";
 
 const STEPS = [
   {
@@ -32,8 +28,6 @@ const STEPS = [
   },
 ];
 
-const headerParent = makeStaggerParent(0.1, 0);
-const stepsParent = makeStaggerParent(0.15, 0.2);
 
 export function ProcessStepsSection() {
   return (
@@ -41,7 +35,6 @@ export function ProcessStepsSection() {
       <ParallaxBannerLayer
         translateY={[-18, 18]}
         scale={[1.07, 1]}
-        shouldAlwaysCompleteAnimation
         className="ig-texture-dark"
       />
 
@@ -49,41 +42,33 @@ export function ProcessStepsSection() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           {/* Header */}
-          <SectionReveal
-            variants={headerParent}
-            className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 mb-16"
-            amount={0.2}
-          >
+          <div
+            className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 mb-16">
             <div>
-              <motion.div variants={FADE_UP_CHILD}>
+              <div className="reveal">
                 <SectionLabel text="From concept to launch" variant="dark" />
-              </motion.div>
-              <motion.div variants={FADE_UP_CHILD} className="mt-5">
+              </div>
+              <div className="reveal mt-5">
                 <CinematicHeading className="ig-heading-1 text-white" variant="dark" delay={0}>
                   Your ideas into Reality
                 </CinematicHeading>
-              </motion.div>
+              </div>
             </div>
-            <motion.div variants={FADE_UP_CHILD}>
+            <div className="reveal">
               <p className="text-sm text-white/50 max-w-xs leading-relaxed text-right hidden sm:block">
                 transform stories
               </p>
-            </motion.div>
-          </SectionReveal>
+            </div>
+          </div>
 
           {/* Steps grid */}
-          <SectionReveal
-            variants={stepsParent}
-            className="grid grid-cols-1 md:grid-cols-3 gap-6"
-            amount={0.1}
-          >
+          <div
+            className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {STEPS.map((step, i) => (
-              <motion.div
+              <div
                 key={step.number}
-                variants={SLIDE_UP_CHILD}
-                className="ig-card-dark p-7 flex flex-col gap-6 group relative overflow-hidden"
-                whileHover={{ y: -4, transition: { duration: 0.2 } }}
-              >
+                className="reveal transition-transform duration-200 hover:-translate-y-[4px] ig-card-dark p-7 flex flex-col gap-6 group relative overflow-hidden"
+                style={{ "--reveal-step": i } as CSSProperties}>
                 {/* Step number — large ghost background */}
                 <span className="absolute -top-4 -right-2 text-[7rem] font-black text-white/[0.04] leading-none select-none pointer-events-none">
                   {step.number}
@@ -121,9 +106,9 @@ export function ProcessStepsSection() {
 
                 {/* Bottom accent line */}
                 <div className="h-px w-full bg-gradient-to-r from-ig-green/40 to-transparent" />
-              </motion.div>
+              </div>
             ))}
-          </SectionReveal>
+          </div>
 
         </div>
       </div>

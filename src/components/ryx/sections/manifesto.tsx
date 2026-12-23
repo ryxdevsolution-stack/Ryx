@@ -1,12 +1,8 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { ParallaxBanner, ParallaxBannerLayer } from "react-scroll-parallax";
+import type { CSSProperties } from "react";
+import { ParallaxBanner, ParallaxBannerLayer } from "../css-parallax";
 import { SectionLabel } from "../section-label";
 import { PillButton } from "../pill-button";
 import { CinematicHeading } from "../cinematic-heading";
-import { SectionReveal } from "../section-reveal";
-import { makeStaggerParent, FADE_UP_CHILD, SLIDE_UP_CHILD } from "../motion";
 
 const STORY_STATS = [
   {
@@ -26,8 +22,6 @@ const STORY_STATS = [
   },
 ] as const;
 
-const leftParent = makeStaggerParent(0.12, 0);
-const rightParent = makeStaggerParent(0.14, 0.25);
 
 export function ManifestoSection() {
   return (
@@ -45,7 +39,6 @@ export function ManifestoSection() {
       <ParallaxBannerLayer
         translateY={[-20, 20]}
         scale={[1.08, 1]}
-        shouldAlwaysCompleteAnimation
         className="ig-texture-dark"
       />
 
@@ -55,19 +48,18 @@ export function ManifestoSection() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
 
             {/* LEFT — Pull quote */}
-            <SectionReveal variants={leftParent} amount={0.2}>
-              <motion.div variants={FADE_UP_CHILD}>
+            <div>
+              <div className="reveal">
                 <SectionLabel text="Our story" variant="dark" className="mb-6" />
-              </motion.div>
+              </div>
 
               {/* Green accent line */}
-              <motion.div
-                variants={FADE_UP_CHILD}
-                className="h-px bg-ig-green mb-8"
+              <div
+                className="reveal h-px bg-ig-green mb-8"
                 style={{ transformOrigin: "left" }}
               />
 
-              <motion.div variants={FADE_UP_CHILD} className="mb-8">
+              <div className="reveal mb-8">
                 <CinematicHeading
                   className="ig-heading-1 text-white"
                   variant="dark"
@@ -75,36 +67,31 @@ export function ManifestoSection() {
                 >
                   We started small. We&apos;re building something that lasts.
                 </CinematicHeading>
-              </motion.div>
+              </div>
 
-              <motion.p
-                variants={FADE_UP_CHILD}
-                className="text-ig-text-light-muted text-base sm:text-lg leading-relaxed mb-10 max-w-md"
-              >
+              <p
+                className="reveal text-ig-text-light-muted text-base sm:text-lg leading-relaxed mb-10 max-w-md">
                 Three developers. One obsession. Build products that actually work.
-              </motion.p>
+              </p>
 
-              <motion.div variants={FADE_UP_CHILD}>
+              <div className="reveal">
                 <PillButton
                   label="Our story"
                   href="/about"
                   variant="dark"
                   size="md"
                 />
-              </motion.div>
-            </SectionReveal>
+              </div>
+            </div>
 
             {/* RIGHT — Narrative stats */}
-            <SectionReveal
-              variants={rightParent}
-              className="flex flex-col gap-0"
-              amount={0.15}
-            >
+            <div
+              className="flex flex-col gap-0">
               {STORY_STATS.map((stat, i) => (
-                <motion.div
+                <div
                   key={stat.id}
-                  variants={SLIDE_UP_CHILD}
-                  className={`flex items-start gap-6 py-8 ${
+                  style={{ "--reveal-step": i } as CSSProperties}
+                  className={`reveal flex items-start gap-6 py-8 ${
                     i < STORY_STATS.length - 1
                       ? "border-b border-ig-white-10"
                       : ""
@@ -124,9 +111,9 @@ export function ManifestoSection() {
                   <p className="text-sm sm:text-base text-ig-text-light-muted leading-relaxed pt-1">
                     {stat.label}
                   </p>
-                </motion.div>
+                </div>
               ))}
-            </SectionReveal>
+            </div>
 
           </div>
         </div>

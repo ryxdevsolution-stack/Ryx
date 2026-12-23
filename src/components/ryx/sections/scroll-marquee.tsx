@@ -1,7 +1,4 @@
-"use client";
-
-import { useRef } from "react";
-import { motion, useAnimationFrame, useMotionValue, useInView } from "framer-motion";
+import type { CSSProperties } from "react";
 
 const CLIENTS = [
   "Valoryx",
@@ -9,7 +6,6 @@ const CLIENTS = [
   "Acadrix",
   "SuiteZai",
   "Garment OS",
-  "SRT Digital",
   "Next.js",
   "React",
   "Python",
@@ -22,7 +18,13 @@ const CLIENTS = [
   "Highcharts",
 ];
 
-/** A single infinite-scroll track driven by useAnimationFrame for buttery-smooth 60 fps. */
+/** Average scroll speed in px per second; the CSS duration is derived from it. */
+const PX_PER_ITEM = 150;
+
+/**
+ * One infinite track, animated by CSS (`.marquee-track` in globals.css): the
+ * list is doubled and slid by exactly half its width, so the loop is seamless.
+ */
 function MarqueeTrack({
   items,
   speed = 40,
@@ -32,37 +34,26 @@ function MarqueeTrack({
   speed?: number;
   reverse?: boolean;
 }) {
-  const x = useMotionValue(0);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(containerRef, { margin: "200px" });
-
-  useAnimationFrame((_, delta) => {
-    if (!isInView) return; // pause when scrolled out of view
-    const px = (delta / 1000) * speed * (reverse ? 1 : -1);
-    const current = x.get();
-    const trackWidth = trackRef.current ? trackRef.current.scrollWidth / 2 : 1;
-    let next = current + px;
-    if (!reverse && next <= -trackWidth) next += trackWidth;
-    if (reverse && next >= 0) next -= trackWidth;
-    x.set(next);
-  });
-
   const doubled = [...items, ...items];
+  const durationSeconds = Math.round((items.length * PX_PER_ITEM) / speed);
 
   return (
-    <div ref={containerRef} className="overflow-hidden">
-      <motion.div ref={trackRef} style={{ x }} className="flex gap-4 w-max">
+    <div className="overflow-hidden">
+      <div
+        className={`marquee-track flex gap-4 w-max ${reverse ? "marquee-reverse" : ""}`}
+        style={{ "--marquee-duration": `${durationSeconds}s` } as CSSProperties}
+      >
         {doubled.map((item, i) => (
           <span
             key={`${item}-${i}`}
+            aria-hidden={i >= items.length}
             className="inline-flex items-center gap-3 px-6 py-3 rounded-full border border-ig-white-10 bg-ig-white-5 text-sm font-medium text-white/60 whitespace-nowrap select-none"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-ig-green flex-shrink-0" />
             {item}
           </span>
         ))}
-      </motion.div>
+      </div>
     </div>
   );
 }

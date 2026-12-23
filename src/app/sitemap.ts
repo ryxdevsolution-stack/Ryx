@@ -55,7 +55,7 @@ const ROUTES: RouteConfig[] = [
   { path: '/services/digital-marketing', changeFrequency: 'monthly', priority: 0.75 },
   { path: '/clinics', changeFrequency: 'monthly', priority: 0.75 },
   { path: '/portfolio', changeFrequency: 'monthly', priority: 0.8 },
-  { path: '/case-studies', changeFrequency: 'monthly', priority: 0.75 },
+  // /case-studies is left out while it has no published case study (the page is noindex then).
   { path: '/pricing', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/contact', changeFrequency: 'yearly', priority: 0.7 },
   { path: '/about', changeFrequency: 'monthly', priority: 0.6 },

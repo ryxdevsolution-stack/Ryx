@@ -72,7 +72,7 @@ const PORTFOLIO_FAQ = [
   {
     question: "What software has RYX Tech actually built?",
     answer:
-      "RYX Tech has shipped seven production platforms: Valoryx (offline-first GST billing and inventory for Indian retail), Acadrix (multi-role school management for K-12 institutions), SuiteZai (AI invoice and quotation generator with in-browser OCR), SRT Digital Solutions (healthcare marketing platform with a Supabase-backed custom CMS), Garment OS (multi-tenant production ERP for garment factories), BigTeam (community engagement platform with commission tracking), and JB Web (car rental platform with a Django REST backend). Valoryx, Acadrix, SuiteZai and SRT Digital Solutions are live.",
+      "RYX Tech has shipped six production platforms: Valoryx (offline-first GST billing and inventory for Indian retail), Acadrix (multi-role school management for K-12 institutions), SuiteZai (AI invoice and quotation generator with in-browser OCR), Garment OS (multi-tenant production ERP for garment factories), BigTeam (community engagement platform with commission tracking), and JB Web (car rental platform with a Django REST backend). Valoryx, Acadrix and SuiteZai are live.",
   },
   {
     question: "Are RYX Tech's portfolio projects real or mockups?",
@@ -82,7 +82,7 @@ const PORTFOLIO_FAQ = [
   {
     question: "What technologies does RYX Tech build with?",
     answer:
-      "React, Next.js, TypeScript, Python, FastAPI, Flask, Django REST, PostgreSQL, Supabase, Electron, GSAP, Docker and AI/OCR pipelines. The stack follows the problem rather than a house preference — Valoryx uses Electron with local SQLite because retailers need billing to survive an outage, while SRT Digital Solutions is a static frontend on a Supabase CMS because it needed to load fast and rank.",
+      "React, Next.js, TypeScript, Python, FastAPI, Flask, Django REST, PostgreSQL, Supabase, Electron, GSAP, Docker and AI/OCR pipelines. The stack follows the problem rather than a house preference — Valoryx, for example, uses Electron with local SQLite because retailers need billing to survive an outage.",
   },
   {
     question: "Can I see a demo of RYX Tech's software?",
@@ -106,7 +106,7 @@ export default async function PortfolioPage() {
           path: "/portfolio",
           title: "Portfolio — Software Built and Shipped by RYX Tech",
           description:
-            "Seven production platforms built by RYX Tech: Valoryx GST billing, Acadrix school management, SuiteZai AI invoicing, SRT Digital Solutions, Garment OS ERP, BigTeam and JB Web.",
+            "Six production platforms built by RYX Tech: Valoryx GST billing, Acadrix school management, SuiteZai AI invoicing, Garment OS ERP, BigTeam and JB Web.",
           about: "RYX Tech portfolio",
           aboutDescription:
             "Software products and client projects designed, built and deployed by RYX Tech, a custom software development company in Coimbatore, India.",

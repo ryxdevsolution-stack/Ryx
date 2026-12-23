@@ -1,18 +1,32 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { X } from "lucide-react";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [pendingHref, setPendingHref] = useState<string | null>(null);
   const pathname = usePathname();
-  const router = useRouter();
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  // While the menu is open: lock page scroll, focus the close button, close on Escape.
+  useEffect(() => {
+    if (!isOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isOpen]);
 
   return (
     <>
@@ -49,6 +63,8 @@ export function Navbar() {
                 onClick={() => setIsOpen(true)}
                 className="flex flex-col gap-1.5 p-2 cursor-pointer"
                 aria-label="Open navigation menu"
+                aria-expanded={isOpen}
+                aria-haspopup="dialog"
               >
                 <span className="block w-6 h-[1.5px] bg-white" />
                 <span className="block w-6 h-[1.5px] bg-white" />
@@ -58,66 +74,52 @@ export function Navbar() {
         </div>
       </header>
 
-      {/* Full-Screen Menu Overlay */}
-      <AnimatePresence onExitComplete={() => {
-        if (pendingHref) {
-          router.push(pendingHref);
-          setPendingHref(null);
-        }
-      }}>
-        {isOpen && (
-          <motion.div
-            className="fixed inset-0 z-[100] bg-ig-dark flex flex-col"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.15 }}
-          >
-            {/* Close button */}
-            <div className="flex justify-end p-4 sm:p-6 lg:p-8">
-              <button
-                onClick={() => setIsOpen(false)}
-                className="p-2 text-white/70 hover:text-white transition-colors cursor-pointer"
-                aria-label="Close navigation menu"
+      {/* Full-Screen Menu Overlay (CSS fade; links rise in one by one) */}
+      {isOpen && (
+        <div
+          className="menu-overlay fixed inset-0 z-[100] bg-ig-dark flex flex-col"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Navigation menu"
+        >
+          {/* Close button */}
+          <div className="flex justify-end p-4 sm:p-6 lg:p-8">
+            <button
+              ref={closeButtonRef}
+              onClick={() => setIsOpen(false)}
+              className="p-2 text-white/70 hover:text-white transition-colors cursor-pointer"
+              aria-label="Close navigation menu"
+            >
+              <X size={24} />
+            </button>
+          </div>
+
+          {/* Navigation links */}
+          <nav className="flex-1 flex flex-col items-center justify-center gap-2">
+            {SITE_CONFIG.nav.map((link, i) => (
+              <div
+                key={link.href}
+                className="menu-item"
+                style={{ "--menu-step": i } as CSSProperties}
               >
-                <X size={24} />
-              </button>
-            </div>
-
-            {/* Navigation links */}
-            <nav className="flex-1 flex flex-col items-center justify-center gap-2">
-              {SITE_CONFIG.nav.map((link, i) => (
-                <motion.div
-                  key={link.href}
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.4,
-                    delay: i * 0.07,
-                    ease: [0.4, 0, 0.2, 1],
-                  }}
+                <Link
+                  href={link.href}
+                  onClick={() => setIsOpen(false)}
+                  className={`block text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium transition-colors duration-300 py-2 ${pathname === link.href ? "text-white" : "text-white/40 hover:text-white"}`}
                 >
-                  <button
-                    onClick={() => {
-                      setPendingHref(link.href);
-                      setIsOpen(false);
-                    }}
-                    className={`block text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium transition-colors duration-300 py-2 cursor-pointer ${pathname === link.href ? "text-white" : "text-white/40 hover:text-white"}`}
-                  >
-                    {link.label}
-                  </button>
-                </motion.div>
-              ))}
-            </nav>
+                  {link.label}
+                </Link>
+              </div>
+            ))}
+          </nav>
 
-            {/* Bottom info */}
-            <div className="flex items-center justify-between px-6 sm:px-8 lg:px-12 pb-8 text-sm text-white/40">
-              <span>{SITE_CONFIG.company.email}</span>
-              <span>{SITE_CONFIG.company.location}</span>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          {/* Bottom info */}
+          <div className="flex items-center justify-between px-6 sm:px-8 lg:px-12 pb-8 text-sm text-white/40">
+            <span>{SITE_CONFIG.company.email}</span>
+            <span>{SITE_CONFIG.company.location}</span>
+          </div>
+        </div>
+      )}
     </>
   );
 }

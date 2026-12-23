@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import {
@@ -91,26 +90,16 @@ export function Footer() {
 
       <div className="relative z-[2] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Large brand text */}
-        <motion.div
-          className="pt-20 sm:pt-28 lg:pt-36 pb-12 sm:pb-16"
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
-        >
+        <div
+          className="reveal pt-20 sm:pt-28 lg:pt-36 pb-12 sm:pb-16">
           <span className="block text-[80px] sm:text-[120px] lg:text-[160px] xl:text-[200px] font-bold tracking-widest leading-none text-white/15 select-none">
             RYX
           </span>
-        </motion.div>
+        </div>
 
         {/* Social links row */}
-        <motion.div
-          className="grid grid-cols-2 sm:grid-cols-4 border-t border-b border-ig-white-10"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-        >
+        <div
+          className="reveal grid grid-cols-2 sm:grid-cols-4 border-t border-b border-ig-white-10">
           {SOCIAL_ENTRIES.map((social, idx) => {
             const borderClass = idx < SOCIAL_ENTRIES.length - 1
               ? "lg:border-r border-b lg:border-b-0 border-ig-white-10"
@@ -156,18 +145,13 @@ export function Footer() {
               </a>
             );
           })}
-        </motion.div>
+        </div>
 
         {/* Newsletter + links grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 py-14 sm:py-20">
           {/* Stay connected — newsletter */}
-          <motion.div
-            className="lg:col-span-4"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-          >
+          <div
+            className="reveal lg:col-span-4">
             <h3 className="ig-heading-4 mb-3">Stay connected</h3>
             <p className="text-sm text-ig-text-light-muted mb-6 max-w-sm">
               Get updates on our latest projects, insights, and announcements
@@ -199,16 +183,11 @@ export function Footer() {
                 ✓ You&apos;re subscribed!
               </p>
             )}
-          </motion.div>
+          </div>
 
           {/* Services links — SEO internal nav */}
-          <motion.div
-            className="lg:col-span-2"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.15 }}
-          >
+          <div
+            className="reveal lg:col-span-2">
             <h4 className="text-xs text-ig-text-light-muted uppercase tracking-wider mb-5">
               Our Services
             </h4>
@@ -228,16 +207,11 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
 
           {/* Main links */}
-          <motion.div
-            className="lg:col-span-2"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
+          <div
+            className="reveal lg:col-span-2">
             <h4 className="text-xs text-ig-text-light-muted uppercase tracking-wider mb-5">
               Main links
             </h4>
@@ -253,16 +227,11 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
 
           {/* Get in touch */}
-          <motion.div
-            className="lg:col-span-2 min-w-0"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-          >
+          <div
+            className="reveal lg:col-span-2 min-w-0">
             <h4 className="text-xs text-ig-text-light-muted uppercase tracking-wider mb-5">
               Get in touch
             </h4>
@@ -286,16 +255,11 @@ export function Footer() {
                 </a>
               </li>
             </ul>
-          </motion.div>
+          </div>
 
           {/* Offline */}
-          <motion.div
-            className="lg:col-span-2"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-          >
+          <div
+            className="reveal lg:col-span-2">
             <h4 className="text-xs text-ig-text-light-muted uppercase tracking-wider mb-5">
               Offline
             </h4>
@@ -311,7 +275,7 @@ export function Footer() {
                 Est. {SITE_CONFIG.company.founded}
               </p>
             </address>
-          </motion.div>
+          </div>
         </div>
 
         {/* Bottom bar */}

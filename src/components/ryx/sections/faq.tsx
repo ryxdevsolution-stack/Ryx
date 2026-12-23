@@ -1,12 +1,7 @@
-"use client";
-
 import * as Accordion from "@radix-ui/react-accordion";
 import { Plus } from "lucide-react";
-import { motion } from "framer-motion";
 import { SectionLabel } from "../section-label";
 import { CinematicHeading } from "../cinematic-heading";
-import { makeStaggerParent, FADE_UP_CHILD } from "../motion";
-import { SectionReveal } from "../section-reveal";
 
 const FAQ_ITEMS = [
   {
@@ -51,23 +46,22 @@ const FAQ_ITEMS = [
   },
 ];
 
-const headerParent = makeStaggerParent(0.08, 0);
 
 export function FaqSection() {
   return (
     <section className="ig-section-white py-20 sm:py-28">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <SectionReveal variants={headerParent} className="mb-14" amount={0.2}>
-          <motion.div variants={FADE_UP_CHILD}>
+        <div className="mb-14">
+          <div className="reveal">
             <SectionLabel text="Common questions" variant="light" />
-          </motion.div>
-          <motion.div variants={FADE_UP_CHILD} className="mt-5">
+          </div>
+          <div className="reveal mt-5">
             <CinematicHeading className="ig-heading-1" variant="light" delay={0}>
               Everything you want to know
             </CinematicHeading>
-          </motion.div>
-        </SectionReveal>
+          </div>
+        </div>
 
         {/* Accordion */}
         <Accordion.Root

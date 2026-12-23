@@ -102,22 +102,6 @@ export const PROJECTS: readonly Project[] = [
     accent: "#1D4ED8",
   },
   {
-    slug: "srt-digital",
-    name: "SRT Digital Solutions",
-    category: "Marketing Agency Platform",
-    tagline: "Healthcare marketing site with a Supabase-backed custom CMS.",
-    description:
-      "A lead-generation platform for SRT Digital Solutions, a healthcare-focused digital marketing agency in Coimbatore. Built as a fast static frontend with GSAP scroll animation, a multi-step consultation funnel with reCAPTCHA, and a custom CMS on Supabase so the team edits services, portfolio entries and blog posts without a developer. Ships 26 distinct structured-data types — LocalBusiness, FAQPage, HowTo and service schema — for search and AI answer visibility.",
-    liveUrl: "https://srtdigitalsolutions.com",
-    liveStatus: "live",
-    repo: null,
-    stack: ["JavaScript", "Bootstrap", "GSAP", "Supabase", "Custom CMS"],
-    preview: "/portfolio/srt-digital.webp",
-    year: "2026",
-    kind: "client",
-    accent: "#06B6D4",
-  },
-  {
     slug: "bigteam",
     name: "BigTeam",
     category: "Community Platform",

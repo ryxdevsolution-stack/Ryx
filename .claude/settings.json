@@ -27,6 +27,17 @@
           }
         ]
       }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/marketing-autopilot.py\" session",
+            "timeout": 10
+          }
+        ]
+      }
     ]
   }
 }

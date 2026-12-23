@@ -1,22 +1,15 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { ParallaxBanner, ParallaxBannerLayer } from "react-scroll-parallax";
+import { ParallaxBanner, ParallaxBannerLayer } from "../css-parallax";
 import { SectionLabel } from "../section-label";
 import { PillButton } from "../pill-button";
 import { CinematicHeading } from "../cinematic-heading";
-import { SectionReveal } from "../section-reveal";
-import { makeStaggerParent, FADE_UP_CHILD, SLIDE_UP_CHILD } from "../motion";
 import type { BlogPostMeta } from "@/lib/blog";
 
 interface BlogTeaserSectionProps {
   posts: BlogPostMeta[];
 }
 
-const headerParent = makeStaggerParent(0.1, 0);
-const cardsParent = makeStaggerParent(0.12, 0.2);
 
 export function BlogTeaserSection({ posts }: BlogTeaserSectionProps) {
   return (
@@ -25,7 +18,6 @@ export function BlogTeaserSection({ posts }: BlogTeaserSectionProps) {
       <ParallaxBannerLayer
         translateY={[-16, 16]}
         scale={[1.06, 1]}
-        shouldAlwaysCompleteAnimation
         className="ig-texture opacity-40"
       />
 
@@ -34,39 +26,30 @@ export function BlogTeaserSection({ posts }: BlogTeaserSectionProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           {/* Header */}
-          <SectionReveal
-            variants={headerParent}
-            className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 mb-14"
-            amount={0.2}
-          >
+          <div
+            className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 mb-14">
             <div>
-              <motion.div variants={FADE_UP_CHILD}>
+              <div className="reveal">
                 <SectionLabel text="Insights & articles" variant="light" />
-              </motion.div>
-              <motion.div variants={FADE_UP_CHILD} className="mt-5">
+              </div>
+              <div className="reveal mt-5">
                 <CinematicHeading className="ig-heading-1" variant="light" delay={0}>
                   Ideas worth Reading
                 </CinematicHeading>
-              </motion.div>
+              </div>
             </div>
-            <motion.div variants={FADE_UP_CHILD}>
+            <div className="reveal">
               <PillButton label="View all articles" href="/blog" variant="dark" size="md" />
-            </motion.div>
-          </SectionReveal>
+            </div>
+          </div>
 
           {/* Cards */}
-          <SectionReveal
-            variants={cardsParent}
-            className="grid grid-cols-1 md:grid-cols-3 gap-5"
-            amount={0.1}
-          >
+          <div
+            className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {posts.map((post, i) => (
-              <motion.article
+              <article
                 key={post.slug}
-                variants={SLIDE_UP_CHILD}
-                className="group flex flex-col border border-neutral-200 rounded-2xl overflow-hidden bg-white hover:border-neutral-400 transition-colors duration-300"
-                whileHover={{ y: -4, transition: { duration: 0.2 } }}
-              >
+                className="reveal transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-[4px] group flex flex-col border border-neutral-200 rounded-2xl overflow-hidden bg-white hover:border-neutral-400">
                 {/* Colour accent bar — subtle offset per card */}
                 <div
                   className="h-1 w-full"
@@ -106,9 +89,9 @@ export function BlogTeaserSection({ posts }: BlogTeaserSectionProps) {
                     <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
                   </Link>
                 </div>
-              </motion.article>
+              </article>
             ))}
-          </SectionReveal>
+          </div>
 
         </div>
       </div>

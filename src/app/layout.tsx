@@ -3,16 +3,11 @@ import { Geist } from "next/font/google";
 import localFont from "next/font/local";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "sonner";
-import dynamic from "next/dynamic";
-import { ParallaxProvider } from "@/components/ryx/parallax-provider";
+import { ScrollProgress } from "@/components/ryx/scroll-progress";
 import { GoogleAnalytics } from "@/components/analytics/google-analytics";
 
 import { ChatWidgetLoader } from "@/components/ui/chat-widget-loader";
 
-const ScrollProgress = dynamic(
-  () => import("@/components/ryx/scroll-progress").then((m) => ({ default: m.ScrollProgress })),
-  { loading: () => null }
-);
 
 import { RibbonsWrapper } from "@/components/ui/ribbons-wrapper";
 import "./globals.css";
@@ -335,9 +330,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         >
           <ScrollProgress />
           <RibbonsWrapper />
-          <ParallaxProvider>
-            {children}
-          </ParallaxProvider>
+          {children}
           <ChatWidgetLoader />
           <Toaster richColors position="top-right" />
         </ThemeProvider>
