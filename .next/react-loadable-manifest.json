@@ -112,8 +112,8 @@
   "components/ryx/blog-beam-hero-wrapper.tsx -> ./blog-beam-hero": {
     "id": 1999,
     "files": [
-      "static/chunks/9434-5a3999365e1581b4.js",
       "static/chunks/4909-8297e533a5e33787.js",
+      "static/chunks/9434-5a3999365e1581b4.js",
       "static/chunks/1999.488d07eb90042bcf.js"
     ]
   },

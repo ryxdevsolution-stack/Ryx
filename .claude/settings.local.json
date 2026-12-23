@@ -46,6 +46,11 @@
       "Bash(npm ls:*)",
       "Bash(npx next build:*)",
       "Bash(timeout 15 npx next dev:*)"
+    ],
+    "ask": [
+      "Bash(ssh *)",
+      "Bash(rsync *)",
+      "Bash(scp *)"
     ]
   }
 }
